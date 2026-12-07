@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "choices": [
+  {
+   "id": "camera",
+   "title": "Camera",
+   "symbol": "camera",
+   "action": {
+    "shortcut": "Kit Camera v1"
+   }
+  },
+  {
+   "id": "translate",
+   "title": "Translate",
+   "symbol": "character.bubble",
+   "action": {
+    "url": "googletranslate://"
+   }
+  },
+  {
+   "id": "claude-chat",
+   "title": "Claude",
+   "symbol": "bubble.left.and.text.bubble.right",
+   "action": {
+    "url": "https://claude.ai/new"
+   }
+  },
+  {
+   "id": "claude-code",
+   "title": "Claude Code",
+   "symbol": "chevron.left.forwardslash.chevron.right",
+   "action": {
+    "url": "claude://code/new"
+   }
+  },
+  {
+   "id": "capture",
+   "title": "Capture",
+   "symbol": "square.and.pencil",
+   "action": {
+    "kit": "capture"
+   }
+  }
+ ]
+}
