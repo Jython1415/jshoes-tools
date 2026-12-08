@@ -41,12 +41,12 @@
 <main id="bad" hidden>
   <h1>Approval card</h1>
   <p class="mut">This link does not name a card.</p>
-  <a class="btn" href="https://approvals.tau.internal.joshuashew.com/approvals">Open the Approvals inbox</a>
+  <a class="btn" href="https://internal.joshuashew.com/approvals/">Open the Approvals inbox</a>
 </main>
 <script>
 (function () {
   "use strict";
-  var INBOX = "https://approvals.tau.internal.joshuashew.com";
+  var INBOX = "https://internal.joshuashew.com/approvals";   // the /approvals mount of the one tailnet host (2026-12-08)
   var SCHEME = "com.joshuashew.approvals://item/";
   // Only "app" is ever remembered: this page shows up exactly when the app did not take the link, so a
   // remembered "browser" would redirect with no way back. #choose forgets the choice.
@@ -66,7 +66,7 @@
     return;
   }
   // ?item= opens that card: in the list's detail pane (tailnet-home 0.27.0+) or, before that, its own /item/ page.
-  var web = INBOX + "/approvals?item=" + encodeURIComponent(kind + ":" + id);
+  var web = INBOX + "/?item=" + encodeURIComponent(kind + ":" + id);
   var app = SCHEME + kind + "/" + encodeURIComponent(id);
 
   var ua = navigator.userAgent || "";
