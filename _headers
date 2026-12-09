@@ -13,6 +13,14 @@
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Send Approved Texts.shortcut"
 
+/kit/shortcuts/add-to-queue-v1.shortcut
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Add to Queue v1.shortcut"
+
+/kit/shortcuts/quick-capture-v1.shortcut
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Quick Capture v1.shortcut"
+
 # Forward Codes shortcuts (/forward-codes/). Source and signing: kit-ios forward-codes/README.md.
 /forward-codes/*
   X-Robots-Tag: noindex, nofollow
