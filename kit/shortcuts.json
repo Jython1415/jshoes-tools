@@ -2,6 +2,22 @@
   "version": 1,
   "shortcuts": [
     {
+      "id": "add-to-queue",
+      "title": "Add to Queue",
+      "detail": "Share a link, text, screenshot or PDF into your Queue.",
+      "url": "https://joshuashew.com/kit/shortcuts/add-to-queue-v1.shortcut?v=1",
+      "utility": "quick-capture",
+      "version": 1
+    },
+    {
+      "id": "quick-capture",
+      "title": "Quick Capture",
+      "detail": "Type or dictate a note into your Queue. For the Action button.",
+      "url": "https://joshuashew.com/kit/shortcuts/quick-capture-v1.shortcut?v=1",
+      "utility": "quick-capture",
+      "version": 1
+    },
+    {
       "id": "relay-texts",
       "title": "Relay Texts",
       "detail": "Covers muted conversations. Turn its automation on after installing, and keep it on alongside the Notification one.",
