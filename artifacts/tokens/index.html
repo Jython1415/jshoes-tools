@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM token usage</title>
+<link rel="canonical" href="https://joshuashew.com/artifacts/tokens/">
+<meta property="og:title" content="LLM token usage">
+<meta property="og:url" content="https://joshuashew.com/artifacts/tokens/">
+<meta property="og:image" content="https://joshuashew.com/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/site-bar.css">
+<link rel="stylesheet" href="tokens.css">
+<script src="tokens.js" defer></script>
+</head>
+<body>
+<header class="site-bar" style="--sb-max:980px;--sb-pad:16px"><nav aria-label="Site"><a class="sb-home" href="/">joshuashew.com</a><a href="/tools/">Tools</a><a href="/artifacts/" aria-current="page">Artifacts</a><a href="/games/">Games</a></nav></header>
+<header class="top"><h1>LLM token usage</h1><p class="sub" id="span"></p></header>
+<main id="deck" aria-live="polite">
+  <section class="card wide"><h2>Tokens per day</h2><div class="heatwrap"><div class="hmonths" id="hmonths"></div><div class="heat" id="heat" role="img"></div></div>
+    <div class="hleg" id="hleg"></div></section>
+  <section class="card wide"><h2>Tokens per month</h2><div class="leg" id="leg-month"></div><div class="chart" id="c-month"></div></section>
+  <section class="card"><h2>Cache-read share by month</h2><div class="chart" id="c-cache"></div></section>
+  <section class="card"><h2>Output tokens per month</h2><div class="chart" id="c-out"></div></section>
+  <section class="card"><h2>Models, last 30 days</h2><div id="c-models"></div></section>
+  <section class="card"><h2>API list-price equivalent per month</h2><div class="chart" id="c-usd"></div></section>
+</main>
+<div class="tip" id="tip" role="status"></div>
+<p class="foot" id="foot"></p>
+</body>
+</html>
