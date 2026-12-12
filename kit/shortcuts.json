@@ -2,6 +2,14 @@
   "version": 1,
   "shortcuts": [
     {
+      "id": "send-to-claude",
+      "title": "Send to Claude",
+      "detail": "Share a link, text, screenshot or PDF, then pick the Queue or a project.",
+      "url": "https://joshuashew.com/kit/shortcuts/send-to-claude-v1.shortcut?v=1",
+      "utility": "quick-capture",
+      "version": 1
+    },
+    {
       "id": "add-to-queue",
       "title": "Add to Queue",
       "detail": "Share a link, text, screenshot or PDF into your Queue.",

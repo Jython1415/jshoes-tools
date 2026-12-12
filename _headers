@@ -13,6 +13,10 @@
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Send Approved Texts.shortcut"
 
+/kit/shortcuts/send-to-claude-v1.shortcut
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Send to Claude v1.shortcut"
+
 /kit/shortcuts/add-to-queue-v1.shortcut
   Content-Type: application/octet-stream
   Content-Disposition: attachment; filename="Add to Queue v1.shortcut"
