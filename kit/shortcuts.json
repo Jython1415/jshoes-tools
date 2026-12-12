@@ -4,7 +4,7 @@
     {
       "id": "send-to-claude",
       "title": "Send to Claude",
-      "detail": "Share a link, text, photo, screenshot or PDF, then pick the Queue or a project.",
+      "detail": "Optional now: Kit has its own Send to Claude in the share sheet. This shortcut version still works.",
       "url": "https://joshuashew.com/kit/shortcuts/send-to-claude-v2.shortcut?v=2",
       "utility": "quick-capture",
       "version": 2
