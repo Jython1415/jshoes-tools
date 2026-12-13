@@ -48,6 +48,14 @@
       "url": "https://joshuashew.com/kit/shortcuts/send-approved-texts.shortcut?v=1",
       "utility": "approved-texts",
       "version": 1
+    },
+    {
+      "id": "kit-camera",
+      "title": "Kit Camera",
+      "detail": "Needed for the Camera choice in Kit's Button Menu.",
+      "url": "https://joshuashew.com/kit/shortcuts/kit-camera-v1.shortcut?v=1",
+      "utility": "button-menu",
+      "version": 1
     }
   ]
 }
