@@ -50,3 +50,7 @@
 /a/*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+/kit/shortcuts/kit-camera-v1.shortcut
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment; filename="Kit Camera v1.shortcut"
