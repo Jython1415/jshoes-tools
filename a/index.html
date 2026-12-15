@@ -36,6 +36,7 @@
   <a class="btn primary" id="app" href="#">Open in the Approvals app</a>
   <a class="btn" id="web" href="#">Open in the browser</a>
   <label><input type="checkbox" id="remember"> Always open in the app on this device</label>
+  <p class="mut" id="auto" hidden>Opening in the Approvals app. Untick the box to stop.</p>
   <p class="mut" id="tried" hidden>If the app did not open, use the browser.</p>
 </main>
 <main id="bad" hidden>
@@ -80,9 +81,19 @@
   var aApp = document.getElementById("app"), aWeb = document.getElementById("web");
   aApp.href = app; aWeb.href = web;
   var remember = document.getElementById("remember");
+  // The box shows what is remembered (it used to load unticked even while the choice was saved, so the
+  // choice looked lost). Unticking forgets at once; ticking is saved with the app button's click.
+  remember.checked = choice === "app";
+  remember.addEventListener("change", function () {
+    if (!remember.checked) { store(""); document.getElementById("auto").hidden = true; }
+  });
   aApp.addEventListener("click", function () { if (remember.checked) store("app"); document.getElementById("tried").hidden = false; });
   document.getElementById("choose").hidden = false;
-  if (choice === "app") { document.getElementById("tried").hidden = false; location.href = app; }
+  if (choice === "app") {
+    document.getElementById("auto").hidden = false;
+    document.getElementById("tried").hidden = false;
+    location.href = app;
+  }
 })();
 </script>
 </body>
