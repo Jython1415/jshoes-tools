@@ -16,7 +16,7 @@
   {"month": "2026-09", "claude_code_B": 67.041, "cache_read_B": 65.012, "fresh_B": 2.029, "output_B": 0.241, "api_value_usd": 39835},
   {"month": "2026-10", "claude_code_B": 60.62, "cache_read_B": 57.467, "fresh_B": 3.152, "output_B": 0.177, "api_value_usd": 29517},
   {"month": "2026-11", "claude_code_B": 52.474, "cache_read_B": 49.13, "fresh_B": 3.344, "output_B": 0.155, "api_value_usd": 31218},
-  {"month": "2026-12", "claude_code_B": 35.294, "cache_read_B": 33.981, "fresh_B": 1.313, "output_B": 0.105, "api_value_usd": 16162}
+  {"month": "2026-12", "claude_code_B": 42.638, "cache_read_B": 41.092, "fresh_B": 1.547, "output_B": 0.128, "api_value_usd": 19133}
  ],
  "daily": [
   {"day": "2026-07-04", "claude_code_B": 0.002},
@@ -166,27 +166,28 @@
   {"day": "2026-12-06", "claude_code_B": 0.388},
   {"day": "2026-12-07", "claude_code_B": 2.199},
   {"day": "2026-12-08", "claude_code_B": 2.443},
-  {"day": "2026-12-09", "claude_code_B": 2.459},
+  {"day": "2026-12-09", "claude_code_B": 2.46},
   {"day": "2026-12-10", "claude_code_B": 2.127},
-  {"day": "2026-12-11", "claude_code_B": 2.293},
+  {"day": "2026-12-11", "claude_code_B": 2.294},
   {"day": "2026-12-12", "claude_code_B": 2.427},
   {"day": "2026-12-13", "claude_code_B": 2.936},
-  {"day": "2026-12-14", "claude_code_B": 2.951},
-  {"day": "2026-12-15", "claude_code_B": 5.127}
+  {"day": "2026-12-14", "claude_code_B": 2.943},
+  {"day": "2026-12-15", "claude_code_B": 5.115},
+  {"day": "2026-12-16", "claude_code_B": 7.363}
  ],
  "windows": [
-  {"window": "last30", "start": "2026-11-16", "end": "2026-12-15", "claude_code_B": 63.749, "fresh_B": 3.046, "cache_read_share": 0.9522, "api_value_usd": 32947, "days": 30},
-  {"window": "prev30", "start": "2026-10-17", "end": "2026-11-15", "claude_code_B": 49.009, "fresh_B": 2.908, "cache_read_share": 0.9407, "api_value_usd": 26642, "days": 30},
-  {"window": "mtd", "start": "2026-12-01", "end": "2026-12-15", "claude_code_B": 35.294, "fresh_B": 1.313, "cache_read_share": 0.9628, "api_value_usd": 16162, "days": 15},
-  {"window": "ytd", "start": "2026-01-01", "end": "2026-12-15", "claude_code_B": 256.001, "fresh_B": 11.305, "cache_read_share": 0.9558, "api_value_usd": 149381, "days": 349},
-  {"window": "since_aug2025", "start": "2025-08-01", "end": "2026-12-15", "claude_code_B": 256.21, "fresh_B": 11.336, "cache_read_share": 0.9558, "api_value_usd": 149560, "days": 502},
+  {"window": "last30", "start": "2026-11-17", "end": "2026-12-16", "claude_code_B": 68.201, "fresh_B": 3.133, "cache_read_share": 0.9541, "api_value_usd": 34445, "days": 30},
+  {"window": "prev30", "start": "2026-10-18", "end": "2026-11-16", "claude_code_B": 51.361, "fresh_B": 3.03, "cache_read_share": 0.941, "api_value_usd": 27830, "days": 30},
+  {"window": "mtd", "start": "2026-12-01", "end": "2026-12-16", "claude_code_B": 42.638, "fresh_B": 1.547, "cache_read_share": 0.9637, "api_value_usd": 19133, "days": 16},
+  {"window": "ytd", "start": "2026-01-01", "end": "2026-12-16", "claude_code_B": 263.346, "fresh_B": 11.539, "cache_read_share": 0.9562, "api_value_usd": 152352, "days": 350},
+  {"window": "since_aug2025", "start": "2025-08-01", "end": "2026-12-16", "claude_code_B": 263.555, "fresh_B": 11.57, "cache_read_share": 0.9561, "api_value_usd": 152531, "days": 503},
   {"window": "thru_oct5", "start": "2025-08-01", "end": "2026-10-05", "claude_code_B": 120.153, "fresh_B": 4.146, "cache_read_share": 0.9655, "api_value_usd": 78486, "days": 431}
  ],
  "models": [
-  {"model": "Opus 5.5", "provider": "Anthropic", "claude_code_B": 58.612, "share": 0.9194, "api_value_usd": 29515},
-  {"model": "Fable 5.2", "provider": "Anthropic", "claude_code_B": 2.897, "share": 0.0454, "api_value_usd": 2802},
-  {"model": "Sonnet 5.5", "provider": "Anthropic", "claude_code_B": 2.031, "share": 0.0319, "api_value_usd": 607},
-  {"model": "Haiku 5.5", "provider": "Anthropic", "claude_code_B": 0.184, "share": 0.0029, "api_value_usd": 7}
+  {"model": "Opus 5.5", "provider": "Anthropic", "claude_code_B": 62.623, "share": 0.9182, "api_value_usd": 30997},
+  {"model": "Fable 5.2", "provider": "Anthropic", "claude_code_B": 2.841, "share": 0.0417, "api_value_usd": 2731},
+  {"model": "Sonnet 5.5", "provider": "Anthropic", "claude_code_B": 2.339, "share": 0.0343, "api_value_usd": 688},
+  {"model": "Haiku 5.5", "provider": "Anthropic", "claude_code_B": 0.373, "share": 0.0055, "api_value_usd": 13}
  ],
- "meta": {"through": "2026-12-15", "prices_as_of": "2026-11-03", "sources": ["Claude Code"], "generated_at": "2026-12-16T11:31:13Z"}
+ "meta": {"through": "2026-12-16", "prices_as_of": "2026-11-03", "sources": ["Claude Code"], "generated_at": "2026-12-17T11:33:24Z"}
 }
