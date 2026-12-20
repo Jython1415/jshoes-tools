@@ -35,6 +35,11 @@ body{margin:0;font:18px/1.6 "Source Serif 4",Georgia,serif;-webkit-text-size-adj
 html{scroll-behavior:smooth}
 :target{scroll-margin-top:1rem;animation:hl 2s ease-out}
 @keyframes hl{from{background:#f3d9a3}to{background:transparent}}
+.footnote{font-size:.88rem;color:var(--ink-2)}
+.footnote hr{display:none}
+.footnote li{margin:.5rem 0}
+sup a.footnote-ref{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.75em;padding:0 .1em}
+a.footnote-backref{text-decoration:none}
 main{max-width:760px;margin:0 auto;padding:1.4rem 1.4rem 4rem}
 h1,h2{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
 h1{font-size:clamp(2rem,6vw,2.8rem);margin:1.6rem 0 .6rem}
@@ -151,7 +156,7 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 </table></div>
 <h2 id="ai-method">How the AI number is calculated</h2>
 <p>This is the least settled part, and the one with no standard method, so it gets the most detail.</p>
-<p><strong>1. Count the tokens.</strong> Claude logs how many tokens each session uses, by type. Joshua used 284 billion in 2026, almost all through Claude Code, an AI coding agent. His usage by day and month is public on his <a href="/artifacts/tokens/">token usage page</a>. We checked the log for double counting, a problem <a rel="noopener" href="https://arxiv.org/abs/2611.20873">Vartziotis et al. (2026)</a> found in Claude Code logs, and found under 0.1%.</p>
+<p><strong>1. Count the tokens.</strong> Claude logs how many tokens each session uses, by type. Joshua used 284 billion in 2026, almost all through Claude Code, an AI coding agent. His usage by day and month is public on his <a href="/artifacts/tokens/">token usage page</a>.<sup id="fnref:dedup"><a class="footnote-ref" href="#fn:dedup">1</a></sup></p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -216,11 +221,11 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 </tbody>
 </table></div>
 <p>That comes to <strong>9.9 MWh</strong> of electricity for all of Joshua’s 2026 use, work included, with a plausible range of 4 to 20 MWh.</p>
-<p><strong>3. Turn energy into CO₂.</strong> The grid factor is 465 g CO₂ per kWh (range 360–530). It’s a weighted average of the regions where Claude is known to run: Amazon’s US data centers, Google Cloud, and xAI’s Colossus 1 in Memphis from May 2026. Building the chips and data centers adds about 30 g per kWh, from <a rel="noopener" href="https://arxiv.org/abs/2502.01671">Google’s TPU life-cycle study</a>.</p>
-<p><strong>4. Add a share of training.</strong> Running a model is only part of its footprint; training it is the rest. We add 40% (range 20–80%) for a share of the final training runs of the models he used. Counting all of the AI company’s research instead would roughly quadruple the AI line. <a rel="noopener" href="https://www.sec.gov/cgi-bin/browse-edgar?company=anthropic&amp;type=424B4">Anthropic’s IPO prospectus</a> shows that serving paying customers is only about a quarter of its computing spend.</p>
-<p id="split"><strong>5. Split personal from work.</strong> Every session is labeled personal, work, or shared tools. Shared tokens are split in proportion to the other two, month by month, and so is the training share. Over 2026, 39% was personal.</p>
+<p><strong>3. Turn energy into CO₂.</strong> The grid factor is 465 g CO₂ per kWh (range 360–530).<sup id="fnref:grid"><a class="footnote-ref" href="#fn:grid">2</a></sup> Building the chips and data centers adds about 30 g per kWh.<sup id="fnref:embodied"><a class="footnote-ref" href="#fn:embodied">3</a></sup></p>
+<p><strong>4. Add a share of training.</strong> Running a model is only part of its footprint; training it is the rest. We add 40% (range 20–80%) for a share of the final training runs of the models he used.<sup id="fnref:research"><a class="footnote-ref" href="#fn:research">4</a></sup></p>
+<p id="split"><strong>5. Split personal from work.</strong> Every session is labeled personal, work, or shared tools.<sup id="fnref:shared"><a class="footnote-ref" href="#fn:shared">5</a></sup> Over 2026, 39% was personal.</p>
 <h2 id="where-the-energy-rates-come-from">Where the energy rates come from</h2>
-<p>The strongest single source is SemiAnalysis’s <a rel="noopener" href="https://inferencex.semianalysis.com/blog/agentic-benchmark-agent-benchmark-guide">AgentX benchmark</a> (2026). It replays 393 real Claude Code sessions on open AI models and measures the electricity used by every call. We adjusted it for Joshua’s longer contexts, for Claude re-processing context after its cache expires, and for older hardware than the benchmark used. That points to about 2.5 to 11 MWh a year for his use.</p>
+<p>The strongest single source is SemiAnalysis’s <a rel="noopener" href="https://inferencex.semianalysis.com/blog/agentic-benchmark-agent-benchmark-guide">AgentX benchmark</a> (2026). It replays 393 real Claude Code sessions on open AI models and measures the electricity used by every call.<sup id="fnref:agentx"><a class="footnote-ref" href="#fn:agentx">6</a></sup> Applied to Joshua’s use, it points to about 2.5 to 11 MWh a year for his use.</p>
 <p>Two other sources set the individual rates:</p>
 <ul>
 <li>DeepSeek’s <a rel="noopener" href="https://arxiv.org/abs/2512.02556">V3.2 technical report</a> (2025) publishes the real cost of serving its model at different context lengths. Most of the cost of writing a reply with a long context is re-reading that context. That sets the cache-read rate, and it leaves about 500–700 Wh/MTok for output.</li>
@@ -260,10 +265,10 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 </tbody>
 </table></div>
 <h2 id="flights">Flights</h2>
-<p>Joshua took 14 flights in 2026, totaling about 54,500 km, almost all of it long-haul. Each leg’s distance is multiplied by the UK government’s 2025 factor: 0.117 kg CO₂e per passenger-km for long-haul economy and 0.126 for short-haul. These include the extra warming from contrails and other non-CO₂ effects, at the UK government’s standard multiplier. The range, 5.8 to 7.1 t, allows for differences between actual and great-circle routes and in how full the planes were. Counting CO₂ alone would give 3.8 t; that is a narrower definition, not a lower estimate, so it is not part of the range.</p>
+<p>Joshua took 14 flights in 2026, totaling about 54,500 km, almost all of it long-haul. Each leg’s distance is multiplied by the UK government’s 2025 factor: 0.117 kg CO₂e per passenger-km for long-haul economy and 0.126 for short-haul. These include the extra warming from contrails and other non-CO₂ effects.<sup id="fnref:nonco2"><a class="footnote-ref" href="#fn:nonco2">7</a></sup> The range, 5.8 to 7.1 t, allows for indirect routes and how full the planes were.</p>
 <h2 id="driving-and-everything-else">Driving and everything else</h2>
 <ul>
-<li id="driving"><strong>Driving (3.4 t):</strong> about 5,300–5,700 miles a year. He drove an older SUV (15–17 mpg) until November 9, then a 2016 Honda Fit (30–36 mpg). Each gallon is 8.887 kg CO₂ (EPA), plus 18% for producing and delivering the fuel.</li>
+<li id="driving"><strong>Driving (3.4 t):</strong> about 5,300–5,700 miles a year. He drove an older SUV (15–17 mpg) until November 9, then a 2016 Honda Fit (30–36 mpg).<sup id="fnref:gallon"><a class="footnote-ref" href="#fn:gallon">8</a></sup></li>
 <li id="government"><strong>Government services (2.1 t):</strong> the per-person share of government emissions in Massachusetts, from the EPA’s consumption-based state inventory.</li>
 <li id="goods"><strong>Goods &amp; services (1.3 t):</strong> his household’s spending by Bureau of Labor Statistics category, times the EPA’s emissions per dollar (USEEIO). Starting from the US per-person average instead gives 5.9–6.9 t. That gap is the biggest open question outside AI.</li>
 <li id="housing"><strong>Housing (0.86 t):</strong> a small apartment shared by two, with electricity and a share of the building’s gas heat.</li>
@@ -290,6 +295,36 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 <li><a rel="noopener" href="https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf">GHG Protocol Product Standard</a> (2011), for how training is treated</li>
 <li>Methods compared: Rincé &amp; Banse, <a rel="noopener" href="https://doi.org/10.21105/joss.07471">EcoLogits</a> (2025); Epoch AI, <a rel="noopener" href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">How much energy does ChatGPT use?</a> (2025); Vartziotis et al., <a rel="noopener" href="https://arxiv.org/abs/2611.20873">Re-Reading Is Not Free</a> (2026)</li>
 </ul>
+<h2 id="notes">Notes</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:dedup">
+<p>Vartziotis et al. (<a rel="noopener" href="https://arxiv.org/abs/2611.20873">2026</a>) found that some Claude Code logs count the same tokens twice. We checked Joshua’s log for this and found under 0.1% double counting.&#160;<a class="footnote-backref" href="#fnref:dedup" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:grid">
+<p>A weighted average of the regions where Claude is known to run: Amazon’s US data centers, Google Cloud, and xAI’s Colossus 1 in Memphis from May 2026. Grid factors are from EPA eGRID, on a life-cycle basis.&#160;<a class="footnote-backref" href="#fnref:grid" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:embodied">
+<p>From Google’s <a rel="noopener" href="https://arxiv.org/abs/2502.01671">TPU life-cycle study</a> (Schneider et al. 2025), scaled to the hardware’s energy use.&#160;<a class="footnote-backref" href="#fnref:embodied" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:research">
+<p>Counting all of the AI company’s research and experiments instead would roughly quadruple the AI line. <a rel="noopener" href="https://www.sec.gov/cgi-bin/browse-edgar?company=anthropic&amp;type=424B4">Anthropic’s IPO prospectus</a> shows that serving paying customers is only about a quarter of its computing spend. The <a rel="noopener" href="https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf">GHG Protocol</a> treats this kind of research as optional to include.&#160;<a class="footnote-backref" href="#fnref:research" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:shared">
+<p>Shared tools serve both, so their tokens are split in proportion to the personal and work tokens, month by month. The training share is split the same way.&#160;<a class="footnote-backref" href="#fnref:shared" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:agentx">
+<p>We adjusted the benchmark for three differences: Joshua’s contexts are longer than the benchmark’s, Claude re-processes context after its cache expires, and Claude likely runs on older hardware than the benchmark used.&#160;<a class="footnote-backref" href="#fnref:agentx" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:nonco2">
+<p>At the UK government’s standard multiplier. Counting CO₂ alone would give 3.8 t. That is a narrower definition of the footprint, not a lower estimate, so it isn’t part of the range.&#160;<a class="footnote-backref" href="#fnref:nonco2" title="Back to text">&#8617;</a></p>
+</li>
+<li id="fn:gallon">
+<p>Each gallon of gasoline is 8.887 kg CO₂ (EPA), plus 18% for producing and delivering the fuel.&#160;<a class="footnote-backref" href="#fnref:gallon" title="Back to text">&#8617;</a></p>
+</li>
+</ol>
+</div>
 </main>
 </body>
 </html>
