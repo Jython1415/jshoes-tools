@@ -155,7 +155,7 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 </tbody>
 </table></div>
 <h2 id="ai-method">How the AI number is calculated</h2>
-<p>This is the least settled part, and the one with no standard method, so it gets the most detail.</p>
+<p>This is the least settled part, and the one with no standard method, so it gets the most detail. To redo it yourself or test the assumptions, see <a href="#check-our-work">Check our work</a>.</p>
 <p><strong>1. Count the tokens.</strong> Claude logs how many tokens each session uses, by type. Joshua used 284 billion in 2026, almost all through Claude Code, an AI coding agent. His usage by day and month is public on his <a href="/artifacts/tokens/">token usage page</a>.<sup id="fnref:dedup"><a class="footnote-ref" href="#fn:dedup">1</a></sup></p>
 <div class="tw"><table>
 <thead>
@@ -275,6 +275,99 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 <li id="diet"><strong>Diet (0.64 t):</strong> mostly vegetarian, using per-food emission factors from Poore &amp; Nemecek (2018).</li>
 <li id="devices"><strong>Devices (0.14 t):</strong> manufacturing emissions spread over device lifetimes.</li>
 </ul>
+<h2 id="check-our-work">Check our work</h2>
+<p>We’d like to hear where this is wrong. Everything needed to redo the AI number is here.</p>
+<p><strong>The whole calculation.</strong> For each month, multiply each token type by its energy rate and add them up. Multiply that energy by 0.495 kg CO₂e per kWh (465 for the grid plus 30 for hardware), then by 1.4 for training, then by that month’s personal share. Add up the months.</p>
+<p><strong>Worked example: October 2026.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache reads: 57.5 B tokens × 10 Wh/MTok</td>
+<td class="num">575 kWh</td>
+</tr>
+<tr>
+<td>Cache writes: 2.93 B × 575 Wh/MTok</td>
+<td class="num">1,683 kWh</td>
+</tr>
+<tr>
+<td>Output: 0.18 B × 700 Wh/MTok</td>
+<td class="num">126 kWh</td>
+</tr>
+<tr>
+<td>Fresh input: 0.07 B × 575 Wh/MTok</td>
+<td class="num">40 kWh</td>
+</tr>
+<tr>
+<td>Total energy</td>
+<td class="num">2,423 kWh</td>
+</tr>
+<tr>
+<td>× 0.495 kg CO₂e per kWh</td>
+<td class="num">1.20 t</td>
+</tr>
+<tr>
+<td>× 1.4 for training</td>
+<td class="num">1.68 t</td>
+</tr>
+<tr>
+<td>× 66% personal that month</td>
+<td class="num">1.11 t</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The data.</strong> <a href="ai-monthly-2026.csv">Monthly tokens, energy and emissions for 2026</a> (CSV). Daily counts are on the <a href="/artifacts/tokens/">token usage page</a>.</p>
+<p><strong>Which assumptions matter most.</strong> The personal AI estimate is 2.7 t. Here is what it becomes if one input changes and the rest stay the same:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>If…</th>
+<th>Personal AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cache writes cost 1,000 Wh/MTok instead of 575</td>
+<td class="num">3.9 t</td>
+</tr>
+<tr>
+<td>cache writes cost 300, because expired context isn’t fully reprocessed</td>
+<td class="num">1.9 t</td>
+</tr>
+<tr>
+<td>cache reads cost 23 Wh/MTok instead of 10</td>
+<td class="num">3.6 t</td>
+</tr>
+<tr>
+<td>cache reads cost 5</td>
+<td class="num">2.3 t</td>
+</tr>
+<tr>
+<td>output costs 1,950 Wh/MTok (Simon Couch’s rate) instead of 700</td>
+<td class="num">3.0 t</td>
+</tr>
+<tr>
+<td>the grid is 360 or 530 g/kWh instead of 465</td>
+<td class="num">2.1 or 3.0 t</td>
+</tr>
+<tr>
+<td>training adds 20% or 80% instead of 40%</td>
+<td class="num">2.3 or 3.4 t</td>
+</tr>
+<tr>
+<td>no training share at all</td>
+<td class="num">1.9 t</td>
+</tr>
+</tbody>
+</table></div>
+<p>The cache-write rate matters most. Output, the token type most calculators focus on, barely moves the result here.</p>
+<p><strong>Does going vegetarian still offset it?</strong> Not at this level of use. In US dietary data, an average omnivore diet comes to about 1.6 t a year and a vegetarian diet about 0.85 t (<a rel="noopener" href="https://doi.org/10.1016/j.ajcnut.2023.01.009">O’Malley et al. 2023</a>). Switching saves about 0.8 t a year, or about 0.07 t a month. Joshua’s personal AI use has been above that every month since August. The reason is volume: most of his use is an AI coding agent that keeps re-reading long contexts, averaging about 300 million personal tokens a day over the year. Someone who only chats with AI uses a tiny fraction of that: at Epoch AI’s 0.3 Wh per typical query, 100 queries a day is about 11 kWh a year. For them, going vegetarian offsets it many times over.</p>
+<p><strong>Found a problem?</strong> Reply to Joshua on <a rel="noopener" href="https://impro.social/profile/joshuashew.bsky.social">Bluesky</a>. Corrections will be noted on this page.</p>
 <h2 id="what-is-still-unknown">What is still unknown</h2>
 <p>The public research is exhausted for practical purposes. Four things could still move the AI line by more than 20%, and only the AI company knows them:</p>
 <ul>
@@ -291,6 +384,7 @@ Notes: AI is estimated from the tokens I actually used, split into personal and 
 <li>Schneider et al. (Google), <a rel="noopener" href="https://arxiv.org/abs/2502.01671">Life-cycle emissions of AI hardware</a> (2025)</li>
 <li>US EPA, <a rel="noopener" href="https://www.epa.gov/egrid">eGRID2023</a>; EPA fuel emission factors; EPA <a rel="noopener" href="https://www.epa.gov/land-research/us-environmentally-extended-input-output-useeio-technical-content">USEEIO</a> and consumption-based state inventories</li>
 <li>UK DESNZ, <a rel="noopener" href="https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025">Greenhouse gas conversion factors 2025</a></li>
+<li>O’Malley, Willits-Smith &amp; Rose, <a rel="noopener" href="https://doi.org/10.1016/j.ajcnut.2023.01.009">Popular diets as selected by adults in the United States show wide variation in carbon footprints and diet quality</a>, <em>American Journal of Clinical Nutrition</em> (2023)</li>
 <li>Poore &amp; Nemecek, <a rel="noopener" href="https://doi.org/10.1126/science.aaq0216">Reducing food’s environmental impacts</a>, <em>Science</em> (2018)</li>
 <li><a rel="noopener" href="https://ghgprotocol.org/sites/default/files/standards/Product-Life-Cycle-Accounting-Reporting-Standard-EReader_041613_0.pdf">GHG Protocol Product Standard</a> (2011), for how training is treated</li>
 <li>Methods compared: Rincé &amp; Banse, <a rel="noopener" href="https://doi.org/10.21105/joss.07471">EcoLogits</a> (2025); Epoch AI, <a rel="noopener" href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use">How much energy does ChatGPT use?</a> (2025); Vartziotis et al., <a rel="noopener" href="https://arxiv.org/abs/2611.20873">Re-Reading Is Not Free</a> (2026)</li>
