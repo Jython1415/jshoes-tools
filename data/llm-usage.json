@@ -16,7 +16,7 @@
   {"month": "2026-09", "claude_code_B": 67.041, "cache_read_B": 65.012, "fresh_B": 2.029, "output_B": 0.241, "api_value_usd": 39835},
   {"month": "2026-10", "claude_code_B": 60.62, "cache_read_B": 57.467, "fresh_B": 3.152, "output_B": 0.177, "api_value_usd": 29517},
   {"month": "2026-11", "claude_code_B": 52.474, "cache_read_B": 49.13, "fresh_B": 3.344, "output_B": 0.155, "api_value_usd": 31218},
-  {"month": "2026-12", "claude_code_B": 49.323, "cache_read_B": 47.564, "fresh_B": 1.759, "output_B": 0.151, "api_value_usd": 21883}
+  {"month": "2026-12", "claude_code_B": 51.057, "cache_read_B": 49.247, "fresh_B": 1.81, "output_B": 0.158, "api_value_usd": 22616}
  ],
  "daily": [
   {"day": "2026-07-04", "claude_code_B": 0.002},
@@ -176,21 +176,22 @@
   {"day": "2026-12-16", "claude_code_B": 7.363},
   {"day": "2026-12-17", "claude_code_B": 2.405},
   {"day": "2026-12-18", "claude_code_B": 2.936},
-  {"day": "2026-12-19", "claude_code_B": 1.342}
+  {"day": "2026-12-19", "claude_code_B": 1.343},
+  {"day": "2026-12-20", "claude_code_B": 1.734}
  ],
  "windows": [
-  {"window": "last30", "start": "2026-11-20", "end": "2026-12-19", "claude_code_B": 66.102, "fresh_B": 2.73, "cache_read_share": 0.9587, "api_value_usd": 31083, "days": 30},
-  {"window": "prev30", "start": "2026-10-21", "end": "2026-11-19", "claude_code_B": 52.794, "fresh_B": 3.304, "cache_read_share": 0.9374, "api_value_usd": 30608, "days": 30},
-  {"window": "mtd", "start": "2026-12-01", "end": "2026-12-19", "claude_code_B": 49.323, "fresh_B": 1.759, "cache_read_share": 0.9643, "api_value_usd": 21883, "days": 19},
-  {"window": "ytd", "start": "2026-01-01", "end": "2026-12-19", "claude_code_B": 270.03, "fresh_B": 11.751, "cache_read_share": 0.9565, "api_value_usd": 155101, "days": 353},
-  {"window": "since_aug2025", "start": "2025-08-01", "end": "2026-12-19", "claude_code_B": 270.239, "fresh_B": 11.783, "cache_read_share": 0.9564, "api_value_usd": 155281, "days": 506},
+  {"window": "last30", "start": "2026-11-21", "end": "2026-12-20", "claude_code_B": 67.247, "fresh_B": 2.747, "cache_read_share": 0.9592, "api_value_usd": 31466, "days": 30},
+  {"window": "prev30", "start": "2026-10-22", "end": "2026-11-20", "claude_code_B": 51.651, "fresh_B": 3.225, "cache_read_share": 0.9376, "api_value_usd": 30019, "days": 30},
+  {"window": "mtd", "start": "2026-12-01", "end": "2026-12-20", "claude_code_B": 51.057, "fresh_B": 1.81, "cache_read_share": 0.9645, "api_value_usd": 22616, "days": 20},
+  {"window": "ytd", "start": "2026-01-01", "end": "2026-12-20", "claude_code_B": 271.764, "fresh_B": 11.802, "cache_read_share": 0.9566, "api_value_usd": 155835, "days": 354},
+  {"window": "since_aug2025", "start": "2025-08-01", "end": "2026-12-20", "claude_code_B": 271.974, "fresh_B": 11.834, "cache_read_share": 0.9565, "api_value_usd": 156014, "days": 507},
   {"window": "thru_oct5", "start": "2025-08-01", "end": "2026-10-05", "claude_code_B": 120.153, "fresh_B": 4.146, "cache_read_share": 0.9655, "api_value_usd": 78486, "days": 431}
  ],
  "models": [
-  {"model": "Opus 5.5", "provider": "Anthropic", "claude_code_B": 61.945, "share": 0.9371, "api_value_usd": 29673},
-  {"model": "Sonnet 5.5", "provider": "Anthropic", "claude_code_B": 2.691, "share": 0.0407, "api_value_usd": 738},
-  {"model": "Fable 5.2", "provider": "Anthropic", "claude_code_B": 0.888, "share": 0.0134, "api_value_usd": 648},
-  {"model": "Haiku 5.5", "provider": "Anthropic", "claude_code_B": 0.568, "share": 0.0086, "api_value_usd": 17}
+  {"model": "Opus 5.5", "provider": "Anthropic", "claude_code_B": 63.075, "share": 0.938, "api_value_usd": 30053},
+  {"model": "Sonnet 5.5", "provider": "Anthropic", "claude_code_B": 2.703, "share": 0.0402, "api_value_usd": 741},
+  {"model": "Fable 5.2", "provider": "Anthropic", "claude_code_B": 0.888, "share": 0.0132, "api_value_usd": 648},
+  {"model": "Haiku 5.5", "provider": "Anthropic", "claude_code_B": 0.57, "share": 0.0085, "api_value_usd": 17}
  ],
- "meta": {"through": "2026-12-19", "prices_as_of": "2026-11-03", "sources": ["Claude Code"], "generated_at": "2026-12-20T11:33:47Z"}
+ "meta": {"through": "2026-12-20", "prices_as_of": "2026-11-03", "sources": ["Claude Code"], "generated_at": "2026-12-21T11:30:54Z"}
 }
