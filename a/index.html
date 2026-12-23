@@ -92,7 +92,34 @@
   if (choice === "app") {
     document.getElementById("auto").hidden = false;
     document.getElementById("tried").hidden = false;
+    closeAfterHandOff();
     location.href = app;
+  }
+
+  // The tab has done its job once the app takes the link, so it closes itself (Joshua, 2026-12-23: "clean up the
+  // link behind itself if the auto-open in the app thing is already selected"). Only on a remembered open, and only
+  // after the browser lost focus to the app: with no hand-off the page stays, with its buttons. The browser's own
+  // "Open Approvals?" prompt takes the focus too, and closing under it would lose the link. So the first quiet
+  // hand-off in a browser waits 5 s, and only then are later ones quick; focus coming back (a prompt answered or
+  // canceled, or he returned to the tab) cancels the close, and forgets that this browser is quiet.
+  // Browsers only let a page close a tab that has no history (a link opened in a new tab); elsewhere it stays open.
+  function closeAfterHandOff() {
+    var QUIET = "approvals-quiet-hand-off", timer = null, until = Date.now() + 10000;
+    function quiet(v) {
+      try {
+        if (v === undefined) return localStorage.getItem(QUIET) === "1";
+        if (v) localStorage.setItem(QUIET, "1"); else localStorage.removeItem(QUIET);
+      } catch (e) {}
+      return false;
+    }
+    window.addEventListener("blur", function () {
+      if (timer || Date.now() > until || !remember.checked) return;
+      timer = setTimeout(function () { quiet(true); window.close(); }, quiet() ? 700 : 5000);
+    });
+    window.addEventListener("focus", function () {
+      if (!timer) return;
+      clearTimeout(timer); timer = null; quiet(false);
+    });
   }
 })();
 </script>
