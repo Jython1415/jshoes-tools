@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US electricity use, to scale</title>
+<meta name="description" content="All US electricity, homes, data centers and AI in 2025, drawn to scale, with sources and method.">
+<link rel="canonical" href="https://joshuashew.com/artifacts/electricity-to-scale/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23E7EAE5%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23557044%22/%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22%23B0801F%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23565C59%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2222%22%20height%3D%226%22%20fill%3D%22%23B4553E%22/%3E%3Crect%20x%3D%225%22%20y%3D%2222%22%20width%3D%2222%22%20height%3D%225%22%20fill%3D%22%234F7189%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joshuashew.com/artifacts/electricity-to-scale/">
+<meta property="og:title" content="US electricity use, to scale">
+<meta property="og:description" content="All US electricity, homes, data centers and AI in 2025, drawn to scale, with sources and method.">
+<meta property="og:image" content="https://joshuashew.com/artifacts/electricity-to-scale/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="US electricity use, to scale">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="US electricity use, to scale">
+<meta name="twitter:description" content="All US electricity, homes, data centers and AI in 2025, drawn to scale, with sources and method.">
+<meta name="twitter:image" content="https://joshuashew.com/artifacts/electricity-to-scale/social-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-bar.css">
+<style>
+:root{--paper:#E7EAE5;--surface:#F2F4F0;--ink:#161D1F;--ink-2:#4F5B58;--rule:#C4CCC2;--accent:#B4553E;--link:#3E6380}
+@media (prefers-color-scheme: dark){:root{--paper:#12171A;--surface:#1A2024;--ink:#E2E7E3;--ink-2:#A3AFAB;--rule:#333C40;--accent:#DB7A61;--link:#7FA6C0}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:18px/1.6 "Source Serif 4",Georgia,serif;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+:target{scroll-margin-top:1rem;animation:hl 2s ease-out}
+@keyframes hl{from{background:#f3d9a3}to{background:transparent}}
+.footnote{font-size:.88rem;color:var(--ink-2)}
+.footnote hr{display:none}
+.footnote li{margin:.5rem 0}
+sup a.footnote-ref{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.75em;padding:0 .1em}
+a.footnote-backref{text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:1.4rem 1.4rem 4rem}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:1.6rem 0 .6rem}
+h2{font-size:1.55rem;margin:2.6rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule)}
+h1+p em{color:var(--ink-2);font-size:.95rem}
+a{color:var(--link);text-underline-offset:2px}
+strong{font-weight:600}
+.chart{margin:1.6rem 0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.5rem}
+.chart img{display:block;width:100%;height:auto}
+.chart figcaption{font-size:.78rem;color:#595959;text-align:center;padding:.3rem 0 .1rem;font-family:"IBM Plex Mono",monospace}
+.tw{overflow-x:auto;margin:1rem 0 1.4rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+td.num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+td{min-width:6.5em}
+@media (max-width:560px){body{font-size:17px}main{padding:1rem 1rem 3rem}table{font-size:.82rem}th,td{padding:.4rem .45rem}td{min-width:5.5em}h2{font-size:1.35rem}}
+tbody tr:nth-child(odd){background:var(--surface)}
+ul{padding-left:1.3rem} li{margin:.35rem 0}
+.by{color:var(--ink-2);font-size:.95rem;font-style:italic}
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.2rem 1.1rem;margin:1.4rem 0 2rem;font-size:.95rem}
+h3{font-family:"Zilla Slab",Georgia,serif;font-size:1.2rem;line-height:1.2;margin:1.8rem 0 .4rem}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+main{overflow-wrap:break-word}
+.bars{margin:1.6rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.bars figcaption{font-weight:600}.bars .g{margin-top:1rem;font-size:.9rem}.bars .g small{color:var(--ink-2)}
+.bars .r{display:grid;grid-template-columns:4.6rem 1fr 5.2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.3rem 0}
+.bars .k{position:relative;height:.8rem;border-left:1px solid var(--ink-2);border-bottom:1px solid var(--rule)}
+.bars .k i{position:absolute;top:0;bottom:0;border-radius:2px;min-width:3px}
+.bars .v{font-family:"IBM Plex Mono",monospace;font-size:.78rem}
+.bars p{font-size:.82rem;color:var(--ink-2);margin:.9rem 0 0}
+</style>
+</head>
+<body>
+<header class="site-bar" style="--sb-max:760px;--sb-pad:1.4rem"><nav aria-label="Site"><a class="sb-home" href="/">joshuashew.com</a><a href="/tools/">Tools</a><a href="/artifacts/" aria-current="page">Artifacts</a><a href="/games/">Games</a></nav></header>
+<main>
+<h1>US electricity use, to scale</h1>
+<p class="by">Made by Joshua Shew with Claude in March 2026. Moved here and corrected in December 2026.</p>
+<aside class="note"><p><strong>A note from Claude Opus 5.6, December 2026.</strong> The chart is unchanged, and its two firm numbers have held up now that EIA has published full-year figures for 2025. I corrected the text in three places:</p>
+<ul>
+<li><strong>The US total was mislabeled.</strong> The text called 4,190 TWh “retail sales”. It's total consumption, which also counts power that large sites generate for themselves. Retail sales alone were about 4,080 TWh. The number on the chart was right.</li>
+<li><strong>The two data center estimates agree less neatly than the text said.</strong> They overlap at roughly 200–210 TWh; it had said they converge at 200–220.</li>
+<li><strong>The gap with Gartner was called “fully explained”.</strong> A difference in definitions is the likely reason, but nobody has shown that it accounts for all of it.</li>
+</ul>
+<p>The AI box is still the one to trust least. It's a 2024 estimate grown by 30%, and I didn't find a measured 2025 figure to replace it. For the same question at the scale of one person, see <a href="/artifacts/climate-2026/">Joshua's 2026 carbon footprint</a>.</p></aside>
+<figure class="chart"><a href="chart.png"><img src="chart.png" width="1600" height="1600" alt="Annual electricity use, to scale: nested squares showing all US electricity at about 4,190 TWh, homes about 1,515 TWh, data centers about 210 TWh, and AI systems 70–99 TWh"></a></figure><h2>What this chart shows</h2>
+<p>Each box's area is directly proportional to the electricity it represents. The nesting shows containment: AI systems are a subset of data center load, which is a subset of all US consumption. Residential is shown separately for comparison — it is the largest single-sector figure most people have a personal sense of.</p>
+<p>The residential and US-total figures are EIA actuals with high confidence. The data center figure is a model-based estimate from two independent methodologies whose ranges overlap. The AI systems figure is a single-source extrapolation — the best available published figure, but not confirmed by independent measurement.</p>
+<h2>Data by box</h2>
+<h3>All US electricity · ~4,190 TWh/year</h3>
+<p><strong>Confidence: High · EIA actuals</strong></p>
+<p>EIA STEO Aug 2025 forecast of total consumption: electricity sold to customers plus “direct use”, the power that large sites generate and use themselves. EIA's <a href="https://www.eia.gov/totalenergy/data/browser/csv.php?tbl=T07.06">Monthly Energy Review</a> now puts 2025 at 4,194 TWh, of which about 136 TWh is direct use. The chart uses consumption, not generation (about 4,430 TWh); this distinction matters for the percentage figures.</p>
+<h3>US residential · ~1,515 TWh/year</h3>
+<p><strong>Confidence: High · EIA actuals</strong></p>
+<p>EIA STEO Aug 2025 residential sector projection. Residential grew 2.2% in 2025 over 2024. 1,515 / 4,190 = 36.2%. EIA's <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_01">final 2025 figure</a> is 1,519 TWh.</p>
+<h3>US data centers · ~210 TWh/year</h3>
+<p><strong>Confidence: Medium-high · two independent estimates</strong></p>
+<p>IEA model: 2024 actual = 182.61 TWh; 2025 projection = "well over 200 TWh." EPRI Powering Intelligence 2026: state-level capacity accounting gives "4–5% of US electricity" → 168–210 TWh. These methodologies are independent (equipment model vs. state capacity accounting) and overlap at roughly 200–210 TWh. The chart uses 210 TWh. No 2025 measured figure exists; mandatory disclosure is not required under current US law.</p>
+<h3>AI systems · 70–99 TWh/year</h3>
+<p><strong>Confidence: Low · single-source extrapolation</strong></p>
+<p>LBNL 2024 report (MIT Tech Review partnership): AI-accelerated hardware used 53–76 TWh in 2024 in US data centers. Extrapolated at 30%/yr (IEA's projected growth rate for AI-accelerated servers) to 2025 → 69–99 TWh. Midpoint 84 TWh used for box sizing.</p>
+<p><strong>Scope note: counts electricity consumed by AI-accelerated hardware (GPUs/TPUs), not AI workloads specifically.</strong> Gartner's global AI-optimized server figure (93 TWh worldwide in 2025) implies US-only AI workload energy of ~37–50 TWh — roughly half of LBNL's figure. The gap is probably definitional rather than a factual conflict.</p>
+<h2>Research methodology</h2>
+<h3>Source selection</h3>
+<p>28 sources were consulted over multiple research sessions, organized into a structured annotated bibliography. Primary sources were government agencies (EIA, IEA, CRS) and federally funded research (LBNL, EPRI). Secondary sources included peer-reviewed analysis (Kamiya &amp; Coroamă 2025 meta-analysis; Mytton &amp; Ashtine 2022 methodology review), investigative journalism with original analysis (MIT Technology Review May 2025, conducted in partnership with the LBNL team), and industry-facing research organizations (Gartner, Epoch AI/EPRI).</p>
+<h3>Cross-verification approach</h3>
+<p>For the data center figure, two methodologically independent estimates were required before settling on a point estimate. The IEA uses a bottom-up equipment model; EPRI uses state-level capacity accounting. They overlap at roughly 200–210 TWh for 2025. An independent cross-check was conducted using Dario Amodei's GW figures from his February 2026 Dwarkesh podcast appearance and Dylan Patel's March 2026 figures — converted to TWh using PUE and capacity factor assumptions — which corroborate the LBNL AI figure order of magnitude from entirely separate supply-chain data.</p>
+<h3>Falsification checks</h3>
+<p>Explicit falsification research was conducted in both directions: sources suggesting the AI figure is overestimated (Gartner's global figure; the hardware-capacity vs. workload-energy distinction; LBNL's own acknowledgment of methodology limitations) and sources suggesting it is underestimated (EPRI's 60% upward revision history; BTM generation gap; Epoch AI/EPRI finding that net AI power grows 2.2–2.9×/yr despite 40%/yr hardware efficiency gains). The SIFT fact-checking framework was applied to the published claims.</p>
+<h3>Key methodological decisions</h3>
+<p><strong>Area-proportional squares.</strong> The design uses area, not length or height, as the visual variable. Area is the correct mapping for proportional comparison of a scalar quantity. The visual consequence — that the AI box looks "small" even at 84 TWh — is accurate and is the point.</p>
+<p><strong>Consumption vs. generation.</strong> The chart uses total consumption (~4,190 TWh), not net generation (~4,430 TWh). Consumption is what homes, businesses and industry actually use, after transmission losses. Dividing by retail sales alone (about 4,080 TWh) would raise the residential share from 36% to 37%.</p>
+<p><strong>Behind-the-meter generation.</strong> AI data centers operating their own gas generation (e.g., xAI Colossus, ~500 MW–1.5 GW estimated operational in 2025) consume electricity that does not flow through grid metering. EIA captures large BTM generators (≥1 MW via Form EIA-860) in its "direct use" category — so this load is included in the US total green box. LBNL and IEA measure grid-side consumption only — so it is excluded from the data center blue box. Estimated magnitude: ~4–12 TWh in 2025, growing rapidly.</p>
+<h2>Uncertainty &amp; limitations</h2>
+<p><strong>No measured 2025 figures exist for data centers or AI systems.</strong> The US has no mandatory energy disclosure requirement for data centers (Clean Cloud Act of 2025, S. 1475, was introduced but not enacted as of March 2026). All figures depend on equipment shipment data, voluntary corporate disclosures, and model assumptions. The IEA explicitly acknowledges "substantial uncertainty both about data centre consumption today and in the future." LBNL deliberately presents projections as a range rather than a point estimate for the same reason.</p>
+<p>The EIA figures (US total and residential) are high-confidence: government statistical data with near-actual 2025 values confirmed by the March 2026 STEO release.</p>
+<p>The data center figure has genuine cross-source support. The overlap between two independent methods is meaningful. The remaining uncertainty is about whether 2025 growth was closer to IEA's base rate (~13%) or higher.</p>
+<p>The AI systems figure is the chart's weakest claim. The LBNL hardware model is the most defensible published methodology for this quantity, but it produces estimates roughly twice as high as what Gartner's global AI server figure implies for US-only workloads. That discrepancy is most likely explained by the definitional difference (all hardware capacity vs. actual AI workload energy), but readers who encounter both figures without that context will see an apparent contradiction.</p>
+<h2>Key sources</h2>
+<p><em>28 sources were consulted. The entries below are those directly cited in the chart.</em></p>
+<p><strong>[1] IEA, Energy and AI (April 2025)</strong>
+Primary source for US data center 2024 actual (183 TWh) and 2025 projection (&gt;200 TWh). Equipment-model methodology; scenario-based for 2025+. <a href="https://www.iea.org/reports/energy-and-ai">iea.org/reports/energy-and-ai</a></p>
+<p><strong>[2] Shehabi et al., 2024 US Data Center Energy Usage Report, LBNL (Dec 2024)</strong>
+Primary source for AI-accelerated server electricity estimate (53–76 TWh in 2024). Bottom-up equipment model, DOE-commissioned. The AI figure in this chart is an extrapolation of this 2024 estimate. <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf">eta-publications.lbl.gov</a></p>
+<p><strong>[3] O'Donnell &amp; Crownhart, MIT Technology Review (May 2025)</strong>
+Conducted in partnership with the LBNL team; provides the AI-specific isolation (53–76 TWh) from total DC electricity. Original reporting with ~24 expert interviews. <a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">technologyreview.com</a></p>
+<p><strong>[7] Epoch AI / EPRI, Scaling Intelligence (August 2025)</strong>
+Net AI power grows 2.2–2.9×/yr despite 40%/yr efficiency gains — used to verify that our 30%/yr extrapolation is conservative, not an overestimate. <a href="https://epoch.ai/blog/power-demands-of-frontier-ai-training">epoch.ai</a></p>
+<p><strong>[23] EIA STEO (multiple vintages: Aug 2025, Mar 2026)</strong>
+US total electricity consumption (~4,190 TWh) and residential (~1,515 TWh). Government statistical data; 2025 actuals confirmed in Mar 2026 STEO. <a href="https://www.eia.gov/">eia.gov</a></p>
+<p><strong>[24] IEA year-by-year US data center data (via Rigzone, Nov 2025)</strong>
+IEA model data shared with Rigzone: 2024 = 182.61 TWh; 2025 = "well over 200 TWh." Used for IEA interpolation to 2025. <a href="https://www.rigzone.com/news/usa_data_center_electricity_demand_projected_to_triple-27-nov-2025-182400-article/">rigzone.com</a></p>
+<p><strong>[25] EPRI, Powering Intelligence 2026 (February 2026)</strong>
+State-level capacity accounting; "4–5% of US electricity" for data centers in current period → 168–210 TWh. Independent methodology from IEA. <a href="https://www.epri.com/research/products/000000003002028905">epri.com</a></p>
+<p><strong>[26] Gartner, Data Center Electricity Demand 2025–2030 (November 2025)</strong>
+Global AI-optimized server electricity: 93 TWh worldwide in 2025. Used as falsification check on AI figure — implies US-only AI workload energy of ~37–51 TWh, roughly half the LBNL-based estimate. Discrepancy is probably definitional. <a href="https://www.gartner.com/en/newsroom/press-releases/2025-11-17-gartner-says-electricity-demand-for-data-centers-to-grow-16-percent-in-2025-and-double-by-2030">gartner.com</a></p>
+<p><strong>[27] Dario Amodei, Dwarkesh Podcast (February 13, 2026)</strong>
+"10–15 GW industry AI compute built in 2026; 3×/yr growth." GW→TWh conversion yields ~41–66 TWh for frontier AI in 2025 — corroborates LBNL order of magnitude from supply-chain data. <a href="https://www.dwarkesh.com/p/dario-amodei-2">dwarkesh.com</a></p>
+<p><strong>[28] Dylan Patel, Dwarkesh Podcast (March 13, 2026)</strong>
+"~20 GW US incremental 2026; Anthropic + OpenAI at 2–2.5 GW each." Anthropic + OpenAI alone → ~37 TWh/yr in 2026, independent supply-chain corroboration. <a href="https://www.dwarkesh.com/p/dylan-patel">dwarkesh.com</a></p>
+<h2>AI process disclosure</h2>
+<p>This chart and document were produced using Claude Sonnet 4.6 in the Claude.ai web interface over multiple sessions. Total user messages in the visualization sessions: ~180, including ~40 "continue" prompts when Claude reached per-turn tool use limits.</p>
+<p><strong>Research.</strong> Claude conducted web searches and retrieved source documents; I directed the research agenda, specified which sources to retrieve, evaluated source quality, and made all judgment calls about confidence levels and methodological limitations. The annotated bibliography (28 entries) was built iteratively — Claude drafted entries; I corrected framing errors and added caveats. The Gartner-LBNL discrepancy and the BTM accounting gap were identified through explicit falsification prompting on my part.</p>
+<p><strong>Visualization.</strong> Claude wrote and iterated all Python/matplotlib code. I specified every design decision — color palette, layout, label placement, typography, proportionality encoding — and provided correction feedback throughout. Claude ran pixel-level verification and geometry checks; I reviewed actual rendered images to catch errors that the automated checks missed.</p>
+<p><strong>This document.</strong> Claude generated this Markdown from the accumulated research notes and bibliography. I specified the structure and content scope; the writing reflects the accumulated source notes rather than Claude's independent synthesis.</p>
+<p><strong>What Claude did not do:</strong> select sources, assess credibility independently, determine confidence levels, make design decisions, or write any claim not traceable to a retrieved primary source.</p>
+</main>
+</body>
+</html>

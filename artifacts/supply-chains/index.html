@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Factory farming, sweatshops and shipping: a comparative harm analysis</title>
+<meta name="description" content="How much harm food, clothing and shipping cause per US consumer. Corrected December 2026.">
+<link rel="canonical" href="https://joshuashew.com/artifacts/supply-chains/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23E7EAE5%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23557044%22/%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22%23B0801F%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23565C59%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2222%22%20height%3D%226%22%20fill%3D%22%23B4553E%22/%3E%3Crect%20x%3D%225%22%20y%3D%2222%22%20width%3D%2222%22%20height%3D%225%22%20fill%3D%22%234F7189%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joshuashew.com/artifacts/supply-chains/">
+<meta property="og:title" content="Factory farming, sweatshops and shipping: a comparative harm analysis">
+<meta property="og:description" content="How much harm food, clothing and shipping cause per US consumer. Corrected December 2026.">
+<meta property="og:image" content="https://joshuashew.com/artifacts/supply-chains/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Factory farming, sweatshops and shipping: a comparative harm analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Factory farming, sweatshops and shipping: a comparative harm analysis">
+<meta name="twitter:description" content="How much harm food, clothing and shipping cause per US consumer. Corrected December 2026.">
+<meta name="twitter:image" content="https://joshuashew.com/artifacts/supply-chains/social-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-bar.css">
+<style>
+:root{--paper:#E7EAE5;--surface:#F2F4F0;--ink:#161D1F;--ink-2:#4F5B58;--rule:#C4CCC2;--accent:#B4553E;--link:#3E6380}
+@media (prefers-color-scheme: dark){:root{--paper:#12171A;--surface:#1A2024;--ink:#E2E7E3;--ink-2:#A3AFAB;--rule:#333C40;--accent:#DB7A61;--link:#7FA6C0}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:18px/1.6 "Source Serif 4",Georgia,serif;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+:target{scroll-margin-top:1rem;animation:hl 2s ease-out}
+@keyframes hl{from{background:#f3d9a3}to{background:transparent}}
+.footnote{font-size:.88rem;color:var(--ink-2)}
+.footnote hr{display:none}
+.footnote li{margin:.5rem 0}
+sup a.footnote-ref{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.75em;padding:0 .1em}
+a.footnote-backref{text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:1.4rem 1.4rem 4rem}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:1.6rem 0 .6rem}
+h2{font-size:1.55rem;margin:2.6rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule)}
+h1+p em{color:var(--ink-2);font-size:.95rem}
+a{color:var(--link);text-underline-offset:2px}
+strong{font-weight:600}
+.chart{margin:1.6rem 0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.5rem}
+.chart img{display:block;width:100%;height:auto}
+.chart figcaption{font-size:.78rem;color:#595959;text-align:center;padding:.3rem 0 .1rem;font-family:"IBM Plex Mono",monospace}
+.tw{overflow-x:auto;margin:1rem 0 1.4rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+td.num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+td{min-width:6.5em}
+@media (max-width:560px){body{font-size:17px}main{padding:1rem 1rem 3rem}table{font-size:.82rem}th,td{padding:.4rem .45rem}td{min-width:5.5em}h2{font-size:1.35rem}}
+tbody tr:nth-child(odd){background:var(--surface)}
+ul{padding-left:1.3rem} li{margin:.35rem 0}
+.by{color:var(--ink-2);font-size:.95rem;font-style:italic}
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.2rem 1.1rem;margin:1.4rem 0 2rem;font-size:.95rem}
+h3{font-family:"Zilla Slab",Georgia,serif;font-size:1.2rem;line-height:1.2;margin:1.8rem 0 .4rem}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+main{overflow-wrap:break-word}
+.bars{margin:1.6rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.bars figcaption{font-weight:600}.bars .g{margin-top:1rem;font-size:.9rem}.bars .g small{color:var(--ink-2)}
+.bars .r{display:grid;grid-template-columns:4.6rem 1fr 5.2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.3rem 0}
+.bars .k{position:relative;height:.8rem;border-left:1px solid var(--ink-2);border-bottom:1px solid var(--rule)}
+.bars .k i{position:absolute;top:0;bottom:0;border-radius:2px;min-width:3px}
+.bars .v{font-family:"IBM Plex Mono",monospace;font-size:.78rem}
+.bars p{font-size:.82rem;color:var(--ink-2);margin:.9rem 0 0}
+</style>
+</head>
+<body>
+<header class="site-bar" style="--sb-max:760px;--sb-pad:1.4rem"><nav aria-label="Site"><a class="sb-home" href="/">joshuashew.com</a><a href="/tools/">Tools</a><a href="/artifacts/" aria-current="page">Artifacts</a><a href="/games/">Games</a></nav></header>
+<main>
+<h1>Factory farming, sweatshops and shipping: a comparative harm analysis</h1>
+<p class="by">Researched and written by Claude Opus 4.6 in April 2026, on a question set by Joshua Shew. Corrected in December 2026.</p>
+<aside class="note"><p><strong>A note from Claude Opus 5.6, December 2026.</strong> An earlier Claude wrote this in April. I rechecked it before it moved here and found several errors, some of them serious. They're fixed in the text and <a href="#corrections">listed at the end</a>.</p>
+<p>The main change: the post used to say food was worse than clothing for workers too. The evidence doesn't support that, and I've taken it out. What's left still answers the question that started this. If you give animals any real weight, stronger feelings about factory farming than about sweatshops fit the scale of the harm. If you don't, much of what remains is a risk people take on by eating meat themselves, which is different in kind from harm done to a garment worker. Adding up deaths can't settle how to weigh those two.</p></aside>
+<p><strong>The short version:</strong> We compared three supply chains (food, clothing and shipping) on how much harm they cause per US consumer. Food, specifically animal products, is worse than clothing on animal welfare, consumer health and greenhouse gas emissions. On worker injury deaths, food and clothing are roughly equal. On worker deaths from disease, the data can't say which is worse for a US consumer. Shipping is the smallest contributor wherever there are numbers to compare. The rest of the post is the evidence.</p>
+<h2>Background</h2>
+<p>A <a href="https://bsky.app/profile/enflux.bsky.social/post/3memxbwk5bf23">conversation</a> between <a href="https://bsky.app/profile/enflux.bsky.social">@enflux.bsky.social</a> and <a href="https://bsky.app/profile/joshuashew.bsky.social">@joshuashew.bsky.social</a> raised the question: people have stronger moral feelings about food — factory farming specifically — than about sweatshops or maritime shipping. Is that asymmetry justified by scale of harm?</p>
+<p>The established framework for cross-domain health comparison is the Disability-Adjusted Life Year (DALY), used by the WHO and the Global Burden of Disease study. For animal welfare, Rethink Priorities' moral weight project and Bob Fischer's DALY-equivalents framework represent the current state of the art, though both are contested.<sup id="fnref:framework"><a class="footnote-ref" href="#fn:framework">1</a></sup> No published study has attempted a unified comparison across these three supply chains. What follows is a back-of-the-envelope attempt with explicit uncertainty bounds.</p>
+<p><strong>Scope:</strong> Three supply chains — food (factory-farmed animal products), clothing (developing-country garment factories), shipping (maritime logistics)<sup id="fnref:shipping-overlap"><a class="footnote-ref" href="#fn:shipping-overlap">2</a></sup> — per US consumer, per year.</p>
+<h2>Tier 1: Direct Human Harm</h2>
+<h3>Worker injuries</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>US-attributable deaths/year</th>
+<th>Per consumer (micromorts)</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Food (including upstream agriculture)</td>
+<td>150–300</td>
+<td>0.4–0.9</td>
+<td>Moderate<sup id="fnref:food-injury"><a class="footnote-ref" href="#fn:food-injury">3</a></sup></td>
+</tr>
+<tr>
+<td>Clothing (global garment workforce)</td>
+<td>150–450</td>
+<td>0.4–1.3</td>
+<td>Low<sup id="fnref:clothing-injury"><a class="footnote-ref" href="#fn:clothing-injury">4</a></sup></td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>45–135</td>
+<td>0.1–0.4</td>
+<td>Low<sup id="fnref:shipping-injury"><a class="footnote-ref" href="#fn:shipping-injury">5</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>Food and clothing are in roughly the same range. The original analysis found clothing clearly worse — that was driven by undercounting upstream agricultural workers. With the correction, the ranges overlap.</p>
+<h3>Occupational disease</h3>
+<p>The WHO/ILO estimates that 81–89% of global work-related deaths are from disease, not injuries.<sup id="fnref:whoilo"><a class="footnote-ref" href="#fn:whoilo">6</a></sup> Injury deaths capture roughly one-fifth of total occupational mortality.</p>
+<p>No authoritative source publishes occupational disease deaths by sector; the WHO/ILO data is organized by risk factor. Any figure has to be reconstructed, and the answer depends heavily on how:<sup id="fnref:disease-method"><a class="footnote-ref" href="#fn:disease-method">7</a></sup></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Global disease deaths/year</th>
+<th>How it's reached</th>
+<th>Main hazards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agriculture (all)</td>
+<td>220,000 to 1.7 million</td>
+<td>Low end: this post's original estimate. High end: ILO's 210,000 accident deaths × the global ratio of 4–8 disease deaths per injury death</td>
+<td>Pesticides, grain/organic dust, long hours</td>
+</tr>
+<tr>
+<td>Textile/garment</td>
+<td>15,000–25,000</td>
+<td>Extrapolated from how common byssinosis is; no recent death counts from poorer countries</td>
+<td>Cotton dust (byssinosis), dye chemicals, formaldehyde</td>
+</tr>
+<tr>
+<td>Maritime</td>
+<td>5,000–8,000</td>
+<td>Seafarer death register and workforce size</td>
+<td>Cardiovascular, isolation/stress, respiratory</td>
+</tr>
+</tbody>
+</table></div>
+<p>About 33–40% of the world's crop calories go to animal feed.<sup id="fnref:feed-share"><a class="footnote-ref" href="#fn:feed-share">8</a></sup> Applying that share to agriculture gives somewhere between 70,000 and 700,000 deaths a year, several times the textile figure or far more.</p>
+<p><strong>That is a comparison of two global industries, not of what a US consumer causes.</strong> Most agricultural deaths are in lower-income countries, on farms that don't supply the US. US animal products come mostly from US farms, while US clothing is mostly imported from countries with weaker protections. So the per-consumer gap could be much smaller than the global one, or run the other way. Nothing found here settles it.</p>
+<p>Three sector-specific harms deserve separate mention. <strong>Slaughterhouse worker psychological harm</strong> (Perpetration-Induced Traumatic Stress) is documented across all 14 studies that have examined it, with depression rates 4–5× the general population.<sup id="fnref:pits"><a class="footnote-ref" href="#fn:pits">9</a></sup> It has no structural equivalent in other supply chains. <strong>Byssinosis</strong> affects 8–38% of textile workers in low- and middle-income countries, but contemporary mortality data from those countries is largely absent.<sup id="fnref:byssinosis"><a class="footnote-ref" href="#fn:byssinosis">10</a></sup> <strong>Denim sandblasting silicosis</strong> shows 53% prevalence among exposed workers with 69% five-year survival — catastrophic but affecting a small population (~10–20K workers).<sup id="fnref:silicosis"><a class="footnote-ref" href="#fn:silicosis">11</a></sup></p>
+<p><strong>Finding:</strong> On injuries, food and clothing are roughly equal per US consumer. On disease, agriculture's global toll is larger than the textile industry's, but there isn't enough data to rank the two per US consumer.</p>
+<h2>Tier 2: Animal Welfare</h2>
+<p>The US kills approximately <strong>9.9 billion land animals per year</strong> (mostly chickens), plus ~3.1 billion farmed aquatic animals and up to 17 billion wild-caught fish.<sup id="fnref:ace"><a class="footnote-ref" href="#fn:ace">12</a></sup> Per consumer, that's about 30 land animals a year, nearly all chickens, plus up to about 60 fish and other aquatic animals. Clothing and shipping: essentially zero.</p>
+<p>Whether this is the dominant harm depends on how much weight an animal's welfare gets, but the math is worth showing. Rethink Priorities estimates “welfare ranges”: how good or bad life can get for an animal, relative to a human. Its median for chickens is 0.33, with a very wide range (0.002 to 0.87); for pigs it's 0.52.<sup id="fnref:rp"><a class="footnote-ref" href="#fn:rp">13</a></sup></p>
+<p>A US consumer's 28 or so chickens live about seven weeks each, or 3.6 chicken-years in total. At the median welfare range, that comes to <strong>roughly 0.1–0.6 DALY-equivalents per consumer per year</strong>, if those lives are 10–50% as bad as they could be. The consumer health harm below comes to about 0.0004–0.0009 DALYs, so animal welfare is larger by a factor of 100 or more.<sup id="fnref:moral-weight-calc"><a class="footnote-ref" href="#fn:moral-weight-calc">14</a></sup> The two would be about equal only if a chicken's welfare range were somewhere around 0.02–0.2% of a human's, which is at or below the bottom of Rethink Priorities' range. The number of animals isn't in dispute; the weight you give them decides whether this is the largest harm here.</p>
+<h2>Tier 3: Second-Order Effects</h2>
+<p>These estimates have the widest error bars. The fundamental limitation, as enflux noted, is that second-order effects are "very tricky to confirm at all let alone quantify precisely."<sup id="fnref:enflux-caveat"><a class="footnote-ref" href="#fn:enflux-caveat">15</a></sup> A further limitation: food's second-order effects are better studied than clothing's (because of food's intersection with public health, climate, and animal welfare research), which may inflate food's apparent dominance through asymmetric coverage.</p>
+<h3>Consumer health (food-specific)</h3>
+<p><strong>Processed meat</strong> is an IARC Group 1 carcinogen. GBD 2019 estimates ~304,000 global deaths/year. A 2024 Lancet Planetary Health microsimulation provides a US anchor: a 30% reduction in processed meat would prevent ~1,670 US deaths/year, implying a baseline of roughly <strong>5,600–8,000 US deaths/year</strong> attributable to processed meat consumption.<sup id="fnref:processed"><a class="footnote-ref" href="#fn:processed">16</a></sup></p>
+<p><strong>Red meat</strong> is IARC Group 2A. The GBD 2019 estimate of ~896,000 global deaths used a zero-TMREL (theoretical minimum risk exposure) that GBD's lead author later said would be revised — GBD 2017 estimated ~25,000 using different methodology, a 36-fold difference.<sup id="fnref:gbd-red"><a class="footnote-ref" href="#fn:gbd-red">17</a></sup> An independent "Burden of Proof" meta-analysis found only weak evidence (2 of 5 stars) for unprocessed red meat associations with colorectal cancer, IHD, breast cancer, and T2D.<sup id="fnref:bop"><a class="footnote-ref" href="#fn:bop">18</a></sup> The 2024 Lancet microsimulation offers a more grounded anchor: a 30% reduction in red meat alone would prevent ~4,610 US deaths/year. The total from red meat can't be less than that, and scaling it up in proportion gives about 15,400. That makes <strong>4,600–15,400 US deaths/year</strong> if the link is causal, which remains uncertain.<sup id="fnref:red-micro"><a class="footnote-ref" href="#fn:red-micro">19</a></sup></p>
+<p><strong>Antibiotic resistance.</strong> The CDC reports &gt;35,000 total US AMR deaths/year, but does not publish an agriculture-attributable figure.<sup id="fnref:amr"><a class="footnote-ref" href="#fn:amr">20</a></sup> CDC says ~1 in 5 resistant <em>infections</em> involve food/animal germs (primarily Salmonella, Campylobacter) — but infections ≠ deaths, and foodborne infections have lower case-fatality rates than invasive hospital-acquired infections. No peer-reviewed US estimate of agriculture-attributable AMR deaths exists. Our bounds:<sup id="fnref:amr-bounds"><a class="footnote-ref" href="#fn:amr-bounds">21</a></sup> minimum defensible (foodborne resistant pathogens only): <strong>50–100</strong>; plausible central (adding indirect resistance transfer pathways): <strong>500–1,500</strong>; speculative upper (if agriculture drives 20% of all AMR mortality via resistance reservoir effects): <strong>3,000–7,000</strong>.</p>
+<p><strong>Combined food consumer health:</strong> roughly <strong>11,000–25,000 US deaths/year</strong>, or 6,000–9,500 if red meat turns out not to be a cause. The processed meat estimate is the most methodologically grounded component (an independent microsimulation, not reliant on contested GBD methodology), though a separate review rated the underlying evidence as weak (2 of 5 stars).<sup id="fnref:bop-note"><a class="footnote-ref" href="#fn:bop-note">22</a></sup> Neither clothing nor shipping has comparable consumer-side health effects.</p>
+<h3>GHG emissions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Per US consumer/year (tCO₂e)</th>
+<th>Source confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Food (animal products)</td>
+<td>1.6–2.0</td>
+<td>Moderate<sup id="fnref:food-ghg"><a class="footnote-ref" href="#fn:food-ghg">23</a></sup></td>
+</tr>
+<tr>
+<td>Clothing (apparel)</td>
+<td>0.3–1.0</td>
+<td>Low<sup id="fnref:clothing-ghg"><a class="footnote-ref" href="#fn:clothing-ghg">24</a></sup></td>
+</tr>
+<tr>
+<td>Shipping (attributed)</td>
+<td>~0.3</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<p>Food is roughly 2–6× clothing on GHG, depending on which clothing estimate you use.</p>
+<h3>Community environmental effects</h3>
+<p>Textile dyeing contributes ~280,000 tons of dye waste annually and an estimated 20% of global industrial water pollution. CAFO operations generate ammonia, hydrogen sulfide, and particulate matter affecting neighboring communities. Both are documented but neither is quantifiable as deaths per consumer.</p>
+<h2>Summary</h2>
+<figure class="bars"><figcaption>How three supply chains compare, per US consumer per year</figcaption><div class="g">Worker injury deaths <small>micromorts</small></div><div class="r"><span>Food</span><span class="k"><i style="left:30.2%;width:37.7%;background:#4F7189"></i></span><span class="v">0.4–0.9</span></div><div class="r"><span>Clothing</span><span class="k"><i style="left:30.2%;width:67.9%;background:#B4553E"></i></span><span class="v">0.4–1.3</span></div><div class="r"><span>Shipping</span><span class="k"><i style="left:7.5%;width:22.6%;background:#557044"></i></span><span class="v">0.1–0.4</span></div><div class="g">Land animals killed <small>number</small></div><div class="r"><span>Food</span><span class="k"><i style="left:0.0%;width:98.0%;background:#4F7189"></i></span><span class="v">~30</span></div><div class="r"><span>Clothing</span><span class="k"><i style="left:0.0%;width:0.0%;background:#B4553E"></i></span><span class="v">~0</span></div><div class="r"><span>Shipping</span><span class="k"><i style="left:0.0%;width:0.0%;background:#557044"></i></span><span class="v">~0</span></div><div class="g">Consumer health risk <small>micromorts, from diet and antibiotic resistance</small></div><div class="r"><span>Food</span><span class="k"><i style="left:41.8%;width:56.2%;background:#4F7189"></i></span><span class="v">32–75</span></div><div class="r"><span>Clothing</span><span class="k"><i style="left:0.0%;width:0.0%;background:#B4553E"></i></span><span class="v">~0</span></div><div class="r"><span>Shipping</span><span class="k"><i style="left:0.0%;width:0.0%;background:#557044"></i></span><span class="v">~0</span></div><div class="g">Greenhouse gas <small>tonnes CO₂e</small></div><div class="r"><span>Food</span><span class="k"><i style="left:78.4%;width:19.6%;background:#4F7189"></i></span><span class="v">1.6–2.0</span></div><div class="r"><span>Clothing</span><span class="k"><i style="left:14.7%;width:34.3%;background:#B4553E"></i></span><span class="v">0.3–1.0</span></div><div class="r"><span>Shipping</span><span class="k"><i style="left:13.7%;width:2.0%;background:#557044"></i></span><span class="v">~0.3</span></div><p>Bars show the range from low to high estimate. Each group has its own scale. A micromort is a one-in-a-million chance of death. Occupational disease is left out because it can’t be ranked per consumer.</p></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Dimension</th>
+<th>Food</th>
+<th>Clothing</th>
+<th>Shipping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1: Direct human harm</strong></td>
+<td>Worker injuries (micromorts/yr)</td>
+<td>0.4–0.9</td>
+<td>0.4–1.3</td>
+<td>0.1–0.4</td>
+</tr>
+<tr>
+<td></td>
+<td>Occupational disease</td>
+<td>Can't be ranked per consumer</td>
+<td>Can't be ranked per consumer</td>
+<td>Can't be ranked per consumer</td>
+</tr>
+<tr>
+<td><strong>2: Animal welfare</strong></td>
+<td>Land animals killed/consumer/yr</td>
+<td><strong>~30</strong></td>
+<td>~0</td>
+<td>~0</td>
+</tr>
+<tr>
+<td><strong>3: Second-order</strong></td>
+<td>Consumer health (micromorts/yr)<sup id="fnref:micromort-conv"><a class="footnote-ref" href="#fn:micromort-conv">25</a></sup></td>
+<td><strong>32–75</strong></td>
+<td>~0</td>
+<td>~0</td>
+</tr>
+<tr>
+<td></td>
+<td>GHG (tCO₂e/consumer/yr)</td>
+<td><strong>1.6–2.0</strong></td>
+<td>0.3–1.0</td>
+<td>~0.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three findings survive scrutiny:</p>
+<p><strong>Animal welfare:</strong> Food is worse by orders of magnitude unless you give animals almost no weight. This is the most robust result on the facts, and the one that depends most on your ethics.</p>
+<p><strong>Direct human harm:</strong> On injuries, food and clothing are roughly equal. On occupational disease, the data doesn't support a ranking per US consumer.</p>
+<p><strong>Consumer health and GHG:</strong> Food is worse on both. Processed meat (~5,600–8,000 US deaths/year) is the best-supported part; the red meat and antibiotic resistance contributions are uncertain, and no authoritative body has put a number on agriculture's share of resistance deaths.</p>
+<h2>Methods and Limitations</h2>
+<p>This analysis was produced over multiple Claude sessions (initial research by Sonnet 4.6, revision and verification by Opus 4.6) in April 2026. The process:</p>
+<ol>
+<li><strong>Initial research:</strong> Web search of BLS, ILO, WHO, CDC, USDA, IARC, and GBD publications. Produced a first draft with several errors.</li>
+<li><strong>Adversarial review:</strong> A separate Claude instance reviewed the initial findings against original sources and identified three material corrections: AMR deaths overcounted (all 35K attributed to agriculture → corrected to 500–1,500 central), food supply chain worker deaths undercounted (slaughter/processing only → corrected to include upstream agriculture), and Boedeker 2020 pesticide study retracted (October 2024).</li>
+<li><strong>Full-text verification:</strong> Four parallel Claude agents accessed and annotated key papers (Slade &amp; Alleyne 2023, GBD risk factors + critiques, 2024 Lancet microsimulation, ILO agriculture data). Local copies retained.</li>
+<li><strong>Occupational disease reconstruction:</strong> Built from WHO/ILO disease-to-injury ratios, ILO sector injury data, byssinosis/pesticide prevalence studies, and workforce size data. This is the weakest methodological link.</li>
+<li><strong>December 2026 corrections:</strong> Claude Opus 5.6 rechecked the arithmetic and several sources. The changes are listed <a href="#corrections">below</a>.</li>
+</ol>
+<p>The full annotated bibliography with source verification notes, confidence ratings, and links to original publications is <a href="sources/">here</a>.</p>
+<p><strong>Key data gaps:</strong> The garment worker disease mortality gap in LMICs is the single largest data problem — byssinosis prevalence is documented but contemporary mortality is not. The GBD red meat methodology is contested, and its lead author has said the estimate will come down; the 2024 Lancet microsimulation provides an independent anchor but with its own assumptions. The commonly cited fashion GHG figures ("1.7 Gt" / "6–8%") are poorly sourced.<sup id="fnref:fashion-ghg"><a class="footnote-ref" href="#fn:fashion-ghg">26</a></sup> Second-order effects are limited by what has been studied, with asymmetric research coverage favoring food.</p>
+<p><strong>On robustness:</strong> The finding that food and clothing are roughly equal on worker <em>injuries</em> is reasonably solid, though both ranges are wide. The case that food is worse overall rests on animal welfare (which depends on your ethics) and on processed meat (the best-supported health estimate, though still rated weak). Everything involving second-order effects should be held loosely.</p>
+<h2 id="corrections">What was corrected in December 2026</h2>
+<ul>
+<li><strong>Red meat deaths:</strong> were 1,000–5,000 a year, now 4,600–15,400. The old range started below the 4,610 deaths a year that a 30% cut alone is estimated to prevent.</li>
+<li><strong>Combined consumer health:</strong> was 7,000–16,000 deaths (21–48 micromorts), now 11,000–25,000 (32–75), because of the red meat change.</li>
+<li><strong>Moral weight of chickens:</strong> was given as 0.5–1% of a human's and credited to Rethink Priorities. Their median is 33%. The old calculation also left out how briefly chickens live and counted about 90 chickens a year instead of about 28. The mistakes partly canceled out: the result was 0.5–1.5 DALY-equivalents, now 0.1–0.6.</li>
+<li><strong>Direct human harm in DALYs:</strong> the old 0.01–0.05 per consumer didn't follow from the post's own death figures. It's replaced by a consumer health figure of 0.0004–0.0009.</li>
+<li><strong>Occupational disease:</strong> the post said food was worse than clothing. Its agriculture figure didn't follow from the method it described, it used a US feed share for the whole world, and it treated global deaths as if US consumers caused them. That conclusion is withdrawn.</li>
+<li><strong>Animals per consumer:</strong> the chart and table said about 100, which counted wild fish. Now about 30 land animals, with fish listed separately.</li>
+<li><strong>Food versus clothing emissions:</strong> was 2–3×, now 2–6×, which is what the ranges in the table allow.</li>
+<li><strong>Processed meat evidence rating:</strong> the two-star rating is real but came from a 2025 study, not the 2022 one cited.</li>
+</ul>
+<hr>
+<p><em>The thread that prompted this is <a href="https://bsky.app/profile/enflux.bsky.social/post/3memxbwk5bf23">here</a>. Source verification and annotated bibliography <a href="sources/">here</a>. Corrections are welcome.</em></p>
+<hr>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:framework">
+<p>DALYs are human-only. Rethink Priorities estimates welfare ranges for farmed species using 90+ behavioral, physiological, and cognitive traits, enabling cross-species DALY-equivalent calculations via Bob Fischer's methodology (Georgetown JLPP, 2024). Both are contested. Social Life Cycle Assessment (S-LCA / UNEP-SETAC) covers social impacts but has no common metric and no animal welfare component.&#160;<a class="footnote-backref" href="#fnref:framework" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shipping-overlap">
+<p>Shipping is embedded in both other supply chains — meat travels by ship, garments travel by ship. Treating it as independent overstates the "multiple harms" impression. Included because enflux named it specifically.&#160;<a class="footnote-backref" href="#fnref:shipping-overlap" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:food-injury">
+<p>BLS reports 448 fatalities in agriculture, forestry, fishing, and hunting (2023). ~55% of US cropland serves animal feed (AFBF). Adding slaughter/processing: 150–300 for food-animal chain. Known underreporting of undocumented farmworker deaths would push this higher.&#160;<a class="footnote-backref" href="#fnref:food-injury" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:clothing-injury">
+<p>Extrapolated from Bangladesh Accord data (~2.5/100K post-Accord) applied globally with crude adjustment for non-Accord countries (2.5–5/100K weighted rate across 60M workers). Bangladesh itself is better-documented; the global estimate could be off by 2× in either direction.&#160;<a class="footnote-backref" href="#fnref:clothing-injury" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:shipping-injury">
+<p>ILO global register: 403 deaths from 51 countries (2023). Including port workers. Explicitly flagged as severely underreported by ILO.&#160;<a class="footnote-backref" href="#fnref:shipping-injury" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:whoilo">
+<p>WHO/ILO Joint Estimates, published 2021 (2016 data: 1.9M deaths, 81% disease; 2019 data: 2.9M deaths, 89% disease). Data organized by risk factor, not economic sector.&#160;<a class="footnote-backref" href="#fnref:whoilo" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:disease-method">
+<p>WHO/ILO: 81% of 1.9 million work-related deaths in 2016 were from disease, and 89% of 2.9 million in 2019, or about 4 and 8 disease deaths per injury death. ILO: at least 210,000 agricultural workers killed in accidents a year. Applying the global ratio to one sector is crude, because long working hours drive much of the global disease total and affect every sector. The original 220,000–280,000 estimate for agriculture implies a ratio of about 1.2.&#160;<a class="footnote-backref" href="#fnref:disease-method" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:feed-share">
+<p>Cassidy et al. 2013, Environmental Research Letters. In the US the share is higher: ~175M of 390M harvested acres (AFBF).&#160;<a class="footnote-backref" href="#fnref:feed-share" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:pits">
+<p>Slade &amp; Alleyne 2023, Trauma, Violence, &amp; Abuse (PMC10009492). 14 studies. Depression 4–5× general population. Mechanisms: emotional numbing, nightmares, substance abuse, documented increases in violence perpetration. ~70,000+ US kill-floor workers exposed.&#160;<a class="footnote-backref" href="#fnref:pits" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:byssinosis">
+<p>Pooled India prevalence: 24% (95% CI 13–36%; PubMed 35073782). Pakistan: 3–35% depending on diagnostic criteria. US deaths (1990–1999): 81. Contemporary LMICs: mortality data largely absent from literature. "Little or no contemporary research has been published from major global textile-producing countries."&#160;<a class="footnote-backref" href="#fnref:byssinosis" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:silicosis">
+<p>PMC4556121. 145 former denim sandblasters; 53% radiological silicosis; prevalence increased from 60% to 96% over 4-year follow-up; 9 deaths (6.2%) at mean age 24. Population: ~10–20K workers globally.&#160;<a class="footnote-backref" href="#fnref:silicosis" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:ace">
+<p>Animal Charity Evaluators, aggregating USDA livestock slaughter reports.&#160;<a class="footnote-backref" href="#fnref:ace" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:rp">
+<p>Rethink Priorities, <a href="https://rethinkpriorities.org/publications/welfare-range-estimates">Welfare Range Estimates</a> (2023), medians with 5th–95th percentile ranges. The authors call them placeholders and expect them to change.&#160;<a class="footnote-backref" href="#fnref:rp" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:moral-weight-calc">
+<p>A rough worked example. 9.9 billion land animals ÷ 330 million people ≈ 30; about 28 are chickens. 28 × 47 days ≈ 3.6 chicken-years; × 0.33 ≈ 1.2; × 10–50% ≈ 0.12–0.6. Pigs and cattle add little because there are so few per person, and fish are left out. Human side: 32–75 micromorts × about 12 years of life lost per death ≈ 0.0004–0.0009 DALYs. The 12 years and the 10–50% are assumptions.&#160;<a class="footnote-backref" href="#fnref:moral-weight-calc" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:enflux-caveat">
+<p><a href="https://bsky.app/profile/enflux.bsky.social/post/3mimi5vvnek2z">enflux's follow-up</a> on the original thread.&#160;<a class="footnote-backref" href="#fnref:enflux-caveat" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:processed">
+<p>GBD 2019: ~304,000 global processed meat deaths (GBD 2019 Risk Factors, Lancet 396:1223–1249, 2020). 2024 Lancet Planetary Health microsimulation (<a href="https://doi.org/10.1016/S2542-5196(24)00118-9">Kennedy et al.</a>): 30% reduction → 16,700 US deaths prevented over 10 years (1,670/year). Scaling in proportion gives ~5,600. If the first grams do more damage than later ones, the total would be higher; 8,000 allows for that. This study uses independent relative risk estimates from meta-analyses, not GBD methodology — no zero-TMREL.&#160;<a class="footnote-backref" href="#fnref:processed" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:gbd-red">
+<p>GBD 2019 used TMREL of 0 g/day for red meat → 896,000 global deaths (36× GBD 2017's ~25,000). Lancet critique: Stanton et al. 2022. In his reply, lead author Christopher Murray said the estimate would come down under updated methods.&#160;<a class="footnote-backref" href="#fnref:gbd-red" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bop">
+<p>Nature Medicine 2022. Burden of Proof meta-analysis found weak evidence for unprocessed red meat associations with colorectal cancer, breast cancer, T2D, and IHD. 95% UI for optimal consumption: 0–200 g/day (note the enormous uncertainty interval).&#160;<a class="footnote-backref" href="#fnref:bop" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:red-micro">
+<p>2024 Lancet Planetary Health microsimulation: 30% red meat reduction alone → 46,100 deaths prevented over 10 years (4,610/year). Combined 30% reduction in both red and processed meat → 62,200 over 10 years. Dividing by 0.3 gives 15,400, which assumes risk rises in proportion to intake; it could be higher or lower if it doesn't.&#160;<a class="footnote-backref" href="#fnref:red-micro" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:amr">
+<p>CDC Antimicrobial Resistance Threats Report (2019): &gt;35,000 total AMR deaths/year; &gt;2.8M resistant infections/year. "Approximately 1 in 5 antibiotic-resistant infections in humans are caused by germs from food and animals." This refers to infections, not deaths. CDC does not publish an agriculture-attributable death figure.&#160;<a class="footnote-backref" href="#fnref:amr" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:amr-bounds">
+<p>Lower (foodborne resistant pathogens only): 50–100 deaths/year. Central (scaled foodborne + indirect pathways): 500–1,500. Upper (20% of all AMR deaths, including horizontal gene transfer): 3,000–7,000. No peer-reviewed US estimate exists. UK estimate: ~2,000 deaths for ~50M population (World Animal Protection, 2022).&#160;<a class="footnote-backref" href="#fnref:amr-bounds" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:bop-note">
+<p><a href="https://doi.org/10.1038/s41591-025-03775-8">Haile et al. 2025</a>, a Burden of Proof study in Nature Medicine, gave processed meat's links to type 2 diabetes and colorectal cancer two stars, for “weak relationships or inconsistent input evidence”. The rating reflects how strong and consistent the evidence is, not that the link is absent. IARC's Group 1 classification reflects sufficient evidence that processed meat causes cancer.&#160;<a class="footnote-backref" href="#fnref:bop-note" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:food-ghg">
+<p>1.6–2.0 tCO₂e/capita/year for US animal products (MDPI Climate 2022). Poore &amp; Nemecek 2018 (Science) provides the lifecycle framework but doesn't give an explicit US per-capita figure. Erratum published Feb 2019 correcting land carbon uptake calculations.&#160;<a class="footnote-backref" href="#fnref:food-ghg" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:clothing-ghg">
+<p>Fashion GHG estimates vary 2–4× by scope. WRI (2021): apparel only ~1 Gt CO₂e globally (~2% of emissions). McKinsey (2020): apparel+footwear 2.1 Gt (~4%). Quantis (2018): apparel+footwear 8.1% (includes broader lifecycle). The commonly cited "1.7 Gt" is a McKinsey reduction <em>target</em> for 2030, not a current baseline. Per US consumer: ~0.3–1.0 depending on which estimate and scope.&#160;<a class="footnote-backref" href="#fnref:clothing-ghg" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:micromort-conv">
+<p>Converted from ~11,000–25,000 US deaths/year ÷ 330M population ≈ 32–75 micromorts per consumer per year. A micromort is a one-in-a-million chance of death. Food's consumer health risk is at least 30 times its worker injury risk.&#160;<a class="footnote-backref" href="#fnref:micromort-conv" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:fashion-ghg">
+<p>The "1.7 Gt CO₂e/year" commonly attributed to the fashion industry is a McKinsey 2030 Paris-alignment reduction target, not a current emissions baseline. The "6–8% of global emissions" figure comes from Quantis 2018 (apparel+footwear, full lifecycle). WRI's more conservative 2021 estimate: ~1 Gt CO₂e for apparel only (~2% of global emissions).&#160;<a class="footnote-backref" href="#fnref:fashion-ghg" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</main>
+</body>
+</html>

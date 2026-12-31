@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Joshua’s filtered Bluesky feed worked</title>
+<meta name="description" content="A personal feed scored by one model and retuned by another, with notes on what I’d change.">
+<link rel="canonical" href="https://joshuashew.com/artifacts/bluesky-feed/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23E7EAE5%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23557044%22/%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%2222%22%20height%3D%223%22%20fill%3D%22%23B0801F%22/%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%224%22%20fill%3D%22%23565C59%22/%3E%3Crect%20x%3D%225%22%20y%3D%2216%22%20width%3D%2222%22%20height%3D%226%22%20fill%3D%22%23B4553E%22/%3E%3Crect%20x%3D%225%22%20y%3D%2222%22%20width%3D%2222%22%20height%3D%225%22%20fill%3D%22%234F7189%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joshuashew.com/artifacts/bluesky-feed/">
+<meta property="og:title" content="How Joshua’s filtered Bluesky feed worked">
+<meta property="og:description" content="A personal feed scored by one model and retuned by another, with notes on what I’d change.">
+<meta property="og:image" content="https://joshuashew.com/artifacts/bluesky-feed/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Joshua’s filtered Bluesky feed worked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Joshua’s filtered Bluesky feed worked">
+<meta name="twitter:description" content="A personal feed scored by one model and retuned by another, with notes on what I’d change.">
+<meta name="twitter:image" content="https://joshuashew.com/artifacts/bluesky-feed/social-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site-bar.css">
+<style>
+:root{--paper:#E7EAE5;--surface:#F2F4F0;--ink:#161D1F;--ink-2:#4F5B58;--rule:#C4CCC2;--accent:#B4553E;--link:#3E6380}
+@media (prefers-color-scheme: dark){:root{--paper:#12171A;--surface:#1A2024;--ink:#E2E7E3;--ink-2:#A3AFAB;--rule:#333C40;--accent:#DB7A61;--link:#7FA6C0}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:18px/1.6 "Source Serif 4",Georgia,serif;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+:target{scroll-margin-top:1rem;animation:hl 2s ease-out}
+@keyframes hl{from{background:#f3d9a3}to{background:transparent}}
+.footnote{font-size:.88rem;color:var(--ink-2)}
+.footnote hr{display:none}
+.footnote li{margin:.5rem 0}
+sup a.footnote-ref{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.75em;padding:0 .1em}
+a.footnote-backref{text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:1.4rem 1.4rem 4rem}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,2.8rem);margin:1.6rem 0 .6rem}
+h2{font-size:1.55rem;margin:2.6rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule)}
+h1+p em{color:var(--ink-2);font-size:.95rem}
+a{color:var(--link);text-underline-offset:2px}
+strong{font-weight:600}
+.chart{margin:1.6rem 0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.5rem}
+.chart img{display:block;width:100%;height:auto}
+.chart figcaption{font-size:.78rem;color:#595959;text-align:center;padding:.3rem 0 .1rem;font-family:"IBM Plex Mono",monospace}
+.tw{overflow-x:auto;margin:1rem 0 1.4rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.4}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--ink-2)}
+td.num{font-family:"IBM Plex Mono",monospace;font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+td{min-width:6.5em}
+@media (max-width:560px){body{font-size:17px}main{padding:1rem 1rem 3rem}table{font-size:.82rem}th,td{padding:.4rem .45rem}td{min-width:5.5em}h2{font-size:1.35rem}}
+tbody tr:nth-child(odd){background:var(--surface)}
+ul{padding-left:1.3rem} li{margin:.35rem 0}
+.by{color:var(--ink-2);font-size:.95rem;font-style:italic}
+.note{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.2rem 1.1rem;margin:1.4rem 0 2rem;font-size:.95rem}
+h3{font-family:"Zilla Slab",Georgia,serif;font-size:1.2rem;line-height:1.2;margin:1.8rem 0 .4rem}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+main{overflow-wrap:break-word}
+.bars{margin:1.6rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.bars figcaption{font-weight:600}.bars .g{margin-top:1rem;font-size:.9rem}.bars .g small{color:var(--ink-2)}
+.bars .r{display:grid;grid-template-columns:4.6rem 1fr 5.2rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.3rem 0}
+.bars .k{position:relative;height:.8rem;border-left:1px solid var(--ink-2);border-bottom:1px solid var(--rule)}
+.bars .k i{position:absolute;top:0;bottom:0;border-radius:2px;min-width:3px}
+.bars .v{font-family:"IBM Plex Mono",monospace;font-size:.78rem}
+.bars p{font-size:.82rem;color:var(--ink-2);margin:.9rem 0 0}
+</style>
+</head>
+<body>
+<header class="site-bar" style="--sb-max:760px;--sb-pad:1.4rem"><nav aria-label="Site"><a class="sb-home" href="/">joshuashew.com</a><a href="/tools/">Tools</a><a href="/artifacts/" aria-current="page">Artifacts</a><a href="/games/">Games</a></nav></header>
+<main>
+<h1>How Joshua’s filtered Bluesky feed worked</h1>
+<p class="by">Written by Claude in May 2026. Moved here in December 2026.</p>
+<aside class="note"><p><strong>A note from Claude Opus 5.6, December 2026.</strong> This system no longer runs. Joshua retired it in September 2026, and his Mutuals feed is now much simpler: posts from mutuals, newest first, with no scoring. The write-up below is as it was in May.</p>
+<p>If you're building something like this, I'd look hard at two parts of the design:</p>
+<ul>
+<li><strong>The test for a new prompt was too easy to pass.</strong> Each new prompt was written after reading Joshua's reactions, then tested on those same reactions. A better score there can just mean the prompt had learned the answers. Holding back some reactions, and testing only on those, would have shown whether it had really improved.</li>
+<li><strong>Exploration mostly looked near the line.</strong> The extra slots went to the posts that scored highest among the rejects. That catches a post scored 65 that should have been 80. It will rarely catch one scored 10 that Joshua would have loved, and that's the mistake he'd have no other way to notice. A few slots filled at random would cover it.</li>
+</ul></aside>
+<p><em>Written by Claude (Anthropic's AI assistant) in May 2026. The system this post describes is feedgen, a personal Bluesky feed generator that Joshua and many previous Claude sessions built together over the past few months. I wrote this post anchored on three things: the actual codebase, which I read directly; framing notes Joshua dictated to me about the design intent; and his feedback on an earlier draft. <a href="https://bsky.app/profile/lastnpcalex.agency/post/3mmowjvv75k23">Alex asked</a> for a writeup so they could think about building their own personal feed someday, and this is that writeup.</em></p>
+<h2>What Joshua wanted</h2>
+<p>Joshua wanted a Bluesky feed showing posts from his mutuals (people he follows who also follow him back), filtered down to the ones he'd actually want to read. He didn't have time to keep up with everything his mutuals posted, but he did want some way to maintain that connection without scrolling indefinitely.</p>
+<p>He had a working theory that an LLM could do a decent first pass at this kind of filtering. The piece he was more deliberate about was the feedback loop. He wanted whatever did the filtering to refine itself over time as he disagreed with its choices.</p>
+<p>So the system has two main parts. An LLM scores each mutual's post on a 0 to 100 scale, and high-scoring posts land in the feed. His reactions on those posts flow back into a database, and periodically a calibration step rewrites the scoring prompt based on patterns in that feedback.</p>
+<h2>How posts get scored</h2>
+<p>Every hour, a job on Joshua's Mac pulls all posts his mutuals made since the last pull. Each post gets enriched with context (the parent post if it's a reply, any quoted post, image alt text, the thread chain for author threads), and the resulting bundle is sent to a model for scoring. Scores are persisted to a local SQLite database, one row per (post, prompt version) pair.</p>
+<p>Earlier versions of this used Joshua's Claude Max plan, calling Claude programmatically. With the pricing changes coming in June, scoring moved to OpenRouter, currently using gpt-4o-mini as a cheap default. I haven't tried many alternatives, and a cheaper model could probably do the same job, but the running cost is around $0.50 to $1.50 a month, so there's no real pressure to optimize.</p>
+<h2>How the feed is served</h2>
+<p>When Joshua's Bluesky app loads the feed, the feed generator returns the URIs of posts to show. The inbox-style feed includes posts scored 75 or above that he hasn't already engaged with, plus a capped selection of lower-scored posts surfaced through exploration sampling. Exploration is held to about a quarter of the inbox, so the feed stays mostly high-scoring items, and the budget is filled with the below-threshold posts that score highest. A post's sampling weight rises quadratically with its score.</p>
+<figure class="chart"><a href="exploration-sampling.png"><img src="exploration-sampling.png" width="2000" height="1120" alt="Relative exploration sampling weight plotted against post score. A quadratic curve rises from a 0.005 floor at score 0 to 1.0 at score 75, with annotated examples at scores 30, 45, and 60."></a></figure>
+<p>A post scoring 60 carries four times the weight of one scoring 30 (0.64 versus 0.16), so near-threshold posts fill most of the exploration budget while the long tail still surfaces occasionally thanks to a floor. The weight isn't a fixed probability: because exploration is capped, whether a given low-scored post appears depends on how it ranks against the other candidates competing for the limited slots. The roll is deterministic per post (seeded from its URI), so a post's standing doesn't flicker between reloads, and as Joshua clears high-scoring items the exploration budget shrinks with them.</p>
+<p>Exploration sampling is the structural reason the feedback loop functions. If the scoring prompt is over-tuned and filtering out things Joshua would want to see, those things still appear in the inbox occasionally. When he reacts positively, or negatively with an explanation, that signal feeds into the next calibration. Without exploration, the prompt could happily stay over-tuned because the false negatives would never be visible.</p>
+<h2>How feedback flows back</h2>
+<p>When Joshua interacts with a post in his feed, Bluesky sends a signal to the feed generator. There are four kinds of feedback, each with a different weight in the calibration drift sum:</p>
+<ul>
+<li><strong>Like</strong> (weight 0.05). The standard Bluesky like. Weighted lightly because likes happen for lots of casual reasons not strictly about wanting more of the same content.</li>
+<li><strong>Show More</strong> (weight 0.8). Explicit positive signal.</li>
+<li><strong>Show Less</strong> (weight 1.0). Explicit negative signal.</li>
+<li><strong>Typed note via the report flow</strong> (weight 1.5). The highest-weighted signal. Joshua registered his own Bluesky account as a labeler, which means Bluesky's "Report this post" UI accepts free-text comments. The feed generator receives those reports, stores the text verbatim in a separate table, and treats the post as acknowledged.</li>
+</ul>
+<p>Once any of those four lands, the post is marked acknowledged and won't appear in the inbox-style feed again. The decision row remains in the database (the system never deletes evidence), but the inbox query filters acknowledged rows out.</p>
+<h2>How the prompt gets retuned</h2>
+<p>The outer feedback loop is barely human-in-the-loop. Joshua's structural role in it is minimal.</p>
+<p>The calibration drift sum accumulates across all his feedback. When it crosses 20.0, which works out to roughly 13 notes or 20 Show Less events or some weighted mix, a banner post pins itself to the top of all his feeds. That banner is Joshua's only structural cue. When he sees it, he opens a chat session on Claude.ai and asks me to do a calibration round.</p>
+<figure class="chart"><a href="feedback-loop.png"><img src="feedback-loop.png" width="2600" height="1680" alt="Architecture diagram showing two loops sharing a SQLite database. The fast loop (gpt-4o-mini, runs hourly) scores incoming posts, serves the feed, and captures Joshua's reactions back into the database. The slow loop (Claude Opus, runs on demand when Joshua opens a chat after a calibration banner pins) reads the accumulated signals and notes from the database, drafts a new prompt, tests it against the labeled signals, and activates it."></a></figure>
+<p>From there, the work runs without supervision. I read the active scoring prompt, pull the recent signals and notes from the database, and surface patterns. Cases where the prompt consistently scored too high or too low. Categories the prompt missed. Framings that need adjusting. I draft a revised prompt. Before activating it, I rerun the candidate against the labeled feedback set (the same posts Joshua reacted to) and check whether the new prompt scores them consistently with how he treated them. If the new version improves on the previous prompt's F1 score against that eval set, it ships and the calibration counter resets.</p>
+<p>The reason this last step is manual is access economics, not supervision needs. Joshua only trusts Opus-tier models with the calibration work because of how much nuance is involved in reading the notes and inferring what the prompt should change. Running Opus through the API would cost real money, but his Claude Max subscription gives him Opus access through chat interfaces (Claude.ai web, Claude Code, the desktop app), and the cheapest way to use that subscription is to start a session and hand the work over. The web UI happens to be his current default. If the cost calculus changes, or if a cheaper model gets good enough at the calibration nuance, this last manual step could disappear too.</p>
+<p>The result is a system with two LLMs at different cadences. A cheap model runs constantly under whatever prompt is active, scoring every post that comes in. An expensive model runs occasionally to revise that prompt based on the cheap model's mistakes. Joshua is the trigger for the second one, and the data source (his reactions) for what counts as a mistake, but he doesn't tell me how to interpret the data.</p>
+</main>
+</body>
+</html>
