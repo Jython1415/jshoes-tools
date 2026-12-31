@@ -5,3 +5,7 @@
 
 # Approvals card links: one static fallback page reads <kind>/<id> from its own URL (a/index.html).
 /a/:kind/:id /a/ 200
+
+# Joshua's shortcut to write or manage posts on notes.joshuashew.com (Leaflet; needs his sign-in).
+/write https://leaflet.pub/lish/did:plc:sfmur4r4wzriaupbgmz7sshy/3mdc3rswzo22u/dashboard 302
+/write/ https://leaflet.pub/lish/did:plc:sfmur4r4wzriaupbgmz7sshy/3mdc3rswzo22u/dashboard 302
