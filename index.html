@@ -81,6 +81,8 @@ h2 a:hover,h2 a:focus-visible{color:var(--brick)}
 .rows a:hover .t,.rows a:focus-visible .t{color:var(--brick)}
 .rows a:focus-visible{outline:2px solid var(--stone);outline-offset:-2px;border-radius:2px}
 @media (max-width:560px){.rows a{grid-template-columns:minmax(0,1fr)}}
+.rows.notes a{grid-template-columns:minmax(0,1fr) auto}
+.rows.notes .d{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -99,6 +101,22 @@ h2 a:hover,h2 a:focus-visible{color:var(--brick)}
   <div class="rule">
     <i style="background:var(--marsh)"></i><i style="background:#B0801F"></i><i style="background:#565C59"></i><i style="background:var(--brick)"></i><i style="background:var(--stone)"></i>
   </div>
+
+  <h2><a href="https://notes.joshuashew.com/">Notes</a></h2>
+  <ul class="rows notes" id="notes">
+    <li><a href="https://notes.joshuashew.com/3mfl45x4acs2b">
+      <span class="t">Running Haiku 4.5 continuously in an agent harness would cost ~$4/hr</span>
+      <span class="d">Feb 23, 2026</span>
+    </a></li>
+    <li><a href="https://notes.joshuashew.com/3mdo65yss7k22">
+      <span class="t">Snapshot of my "Orchestration" prompt</span>
+      <span class="d">Jan 30, 2026</span>
+    </a></li>
+    <li><a href="https://notes.joshuashew.com/3mdmomftvf226">
+      <span class="t">Comparing @kypetzl.bsky.social's thread and Andy Masley's writing</span>
+      <span class="d">Jan 30, 2026</span>
+    </a></li>
+  </ul>
 
   <h2><a href="/tools/">Tools</a></h2>
   <ul class="rows">
@@ -136,5 +154,31 @@ h2 a:hover,h2 a:focus-visible{color:var(--brick)}
     </a></li>
   </ul>
 </div>
+<script>
+// Newest three posts of the Leaflet publication at notes.joshuashew.com, read from its public
+// AT Protocol records. The list above is the fallback: any failure leaves it as it is.
+(async () => {
+  const DID = "did:plc:sfmur4r4wzriaupbgmz7sshy";
+  const PUB = `at://${DID}/site.standard.publication/3mdc3rswzo22u`;
+  const get = async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(5000) }); if (!r.ok) throw r.status; return r.json(); };
+  try {
+    const doc = await get(`https://plc.directory/${DID}`);
+    const pds = doc.service.find((s) => s.id === "#atproto_pds").serviceEndpoint;
+    const { records } = await get(`${pds}/xrpc/com.atproto.repo.listRecords?repo=${DID}&collection=site.standard.document&limit=100`);
+    const posts = records.map((r) => r.value)
+      .filter((v) => v.site === PUB && v.title && /^\/[\w-]+$/.test(v.path) && !isNaN(Date.parse(v.publishedAt)))
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 3);
+    if (!posts.length) return;
+    document.getElementById("notes").replaceChildren(...posts.map((v) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "https://notes.joshuashew.com" + v.path;
+      for (const [c, x] of [["t", v.title], ["d", new Date(v.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/New_York" })]]) {
+        const s = document.createElement("span"); s.className = c; s.textContent = x; a.append(s);
+      }
+      li.append(a); return li;
+    }));
+  } catch {}
+})();
+</script>
 </body>
 </html>
